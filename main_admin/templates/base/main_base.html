@@ -1,0 +1,79 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Basic Meta Configuration -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Singularis Software | Custom Software, ERP, LMS & AI Solutions{% endblock title %}</title>
+
+    <!-- Google Typography: Bricolage Grotesque (Headings) & DM Sans (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Sans:wght@400;500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Core Application Stylesheet -->
+    <link rel="stylesheet" href="{% static 'css/home_landing.css' %}">
+    {% block extra_css %}{% endblock extra_css %}
+</head>
+
+<body>
+
+    <!-- =========================================================================
+       1. Top Sticky Navigation Bar (Centralized across full application)
+       ========================================================================= -->
+    {% block navigation %}
+    <header class="nav">
+        <div class="wrap">
+            <!-- Brand Logo & Name -->
+            <a href="#" class="logo" aria-label="Singularis Software home">
+                <img id="navLogo" src="{% static 'images/logo.png' %}" alt="Singularis Software Logo">
+                Singularis <span>Software</span>
+            </a>
+
+            <!-- Main Navigation Links -->
+            <nav class="menu" aria-label="Main menu">
+                <a href="#story">Solutions</a>
+                <a href="#close">About Us</a>
+                <a href="#close">Contact</a>
+            </nav>
+
+            <!-- Right Navigation Actions -->
+            <div class="nav-right">
+                <a class="alt" href="https://singularissoftware.in" target="_blank" rel="noopener">Training courses</a>
+                <a class="btn btn-blue" href="#close">Start a project</a>
+            </div>
+        </div>
+    </header>
+    {% endblock navigation %}
+
+    <!-- =========================================================================
+       2. Main Content Container
+       ========================================================================= -->
+    <main>
+        {% block content %}{% endblock content %}
+    </main>
+
+    <!-- =========================================================================
+       3. Footer Section (Centralized across full application)
+       ========================================================================= -->
+    {% block footer %}
+    <footer>
+        <div class="wrap">
+            <span>&copy; Singularis Software Technologies. Software development since 2009.</span>
+            <span>Looking for courses? <a href="https://singularissoftware.in" target="_blank"
+                    rel="noopener">singularissoftware.in</a></span>
+        </div>
+    </footer>
+    {% endblock footer %}
+
+    <!-- =========================================================================
+       4. Application Scripts Block
+       ========================================================================= -->
+    {% block scripts %}{% endblock scripts %}
+</body>
+
+</html>

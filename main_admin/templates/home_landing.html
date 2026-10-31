@@ -1,0 +1,93 @@
+{% extends 'base/main_base.html' %}
+{% load static %}
+
+{% block title %}Singularis Software | Custom Software, ERP, LMS & AI Solutions{% endblock title %}
+
+{% block content %}
+    <!-- =========================================================================
+         1. Interactive Scroll Story Section
+         Pins in place for 300vh while orbital canvas transforms on scroll
+         ========================================================================= -->
+    <section class="story" id="story">
+      <div class="pin" id="pin">
+        <!-- Background subtle dot pattern texture -->
+        <div class="dots"></div>
+
+        <!-- Interactive HTML5 Canvas: Paints orbits, laser tracks, particles & converging logo -->
+        <canvas id="cv" role="img"
+          aria-label="Animation: Web apps, Android, ERP, LMS and AI solutions orbit the Singularis logo, then converge into it and expand into five solution cards"></canvas>
+
+        <!-- Left Hero Copy Grid: Title, subtitle & call-to-action buttons -->
+        <div class="heroGrid">
+          <div class="title" id="title">
+            <h1><span class="dim">Scattered ideas.</span><span>One working system.</span></h1>
+          </div>
+
+          <!-- Central visual reference area for canvas orbit calculations -->
+          <div class="visual" id="visual">
+            <!-- Floating bottom caption displaying details of the currently selected orbit solution -->
+            <div class="cap" id="cap" aria-live="polite">
+              <div class="thumb" id="capThumb"></div>
+              <div>
+                <b><i id="capDot"></i><span id="capT"
+                    style="display:inline;color:inherit;font-size:inherit;margin:0"></span></b>
+                <span id="capD"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Secondary copy and action links -->
+          <div class="rest" id="rest">
+            <p class="sub">Singularis Software brings your processes, apps and data together into one unified system
+              built for how your business runs.</p>
+            <div class="cta">
+              <a class="btn btn-blue" href="#close">Start a project</a>
+              <a class="btn btn-ghost" href="#story">See what we build</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Helpful scroll prompt hint -->
+        <p class="hint" id="hint">Scroll to see it come together</p>
+
+        <!-- End-of-scroll reveal: Container where 5 solution cards fan out dynamically -->
+        <div class="reveal" id="reveal" aria-live="polite">
+          <div class="rvHead" id="rvHead">
+            <h2>Five ways to build. One team.</h2>
+            <p>Start with one. We connect the rest.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         2. Closing CTA & Vision/Mission Section
+         ========================================================================= -->
+    <section class="close" id="close">
+      <div class="wrap">
+        <div>
+          <h2>Have something to build?</h2>
+          <p class="lead">Tell us about your idea or your current business process. We will get back to you to discuss
+            the next step.</p>
+          <a class="btn btn-blue" href="#">Start a project</a>
+        </div>
+
+        <!-- Vision and Mission Cards -->
+        <div class="vm">
+          <div>
+            <b>Our vision</b>
+            <p>One point where every business process meets the right software.</p>
+          </div>
+          <div>
+            <b>Our mission</b>
+            <p>To design and build reliable software that makes businesses simpler and faster to run.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+{% endblock content %}
+
+{% block scripts %}
+  <!-- External JavaScript Animation & Interactive Engine -->
+  <script src="{% static 'js/home_landing.js' %}"></script>
+{% endblock scripts %}
