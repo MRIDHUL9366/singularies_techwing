@@ -3743,7 +3743,7 @@
         radial-gradient(120% 80% at 100% 0%, color-mix(in srgb, var(--c) 12%, transparent), transparent 62%),
         linear-gradient(160deg, rgba(16, 36, 72, 0.94) 0%, rgba(7, 19, 47, 0.98) 100%);
       box-shadow: 0 14px 32px rgba(2, 8, 24, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-      transition: border-color 0.32s ease, background 0.35s ease, box-shadow 0.35s ease;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.32s ease, background 0.35s ease, box-shadow 0.35s ease;
     }
     .indCard::before {
       content: "";
@@ -3766,16 +3766,19 @@
       border-radius: 2px;
       background: linear-gradient(90deg, transparent, var(--c), var(--c2), transparent);
       opacity: 0.45;
-      transition: opacity 0.32s ease;
+      transform: scaleX(0.55);
+      transform-origin: center;
+      transition: opacity 0.32s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .indCard:hover,
     .indCard:focus-visible {
-      border-color: color-mix(in srgb, var(--c) 56%, rgba(140, 180, 255, 0.25));
-      box-shadow: 0 20px 44px rgba(2, 8, 24, 0.36), 0 0 28px color-mix(in srgb, var(--c) 12%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      transform: translateY(-6px);
+      border-color: color-mix(in srgb, var(--c) 62%, rgba(140, 180, 255, 0.28));
+      box-shadow: 0 24px 48px rgba(2, 8, 24, 0.44), 0 0 32px color-mix(in srgb, var(--c) 16%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.12);
       outline: none;
     }
     .indCard:focus-visible {
-      box-shadow: 0 0 0 3px #8DBBFF, 0 20px 44px rgba(2, 8, 24, 0.36);
+      box-shadow: 0 0 0 3px #8DBBFF, 0 24px 48px rgba(2, 8, 24, 0.44);
     }
     .indCard:hover::before,
     .indCard:focus-visible::before {
@@ -3784,6 +3787,7 @@
     .indCard:hover::after,
     .indCard:focus-visible::after {
       opacity: 1;
+      transform: scaleX(1);
     }
     .indTopRow {
       display: flex;
@@ -3812,9 +3816,10 @@
     }
     .indCard:hover .indIconBox,
     .indCard:focus-visible .indIconBox {
-      transform: translateY(-2px);
-      border-color: color-mix(in srgb, var(--c) 68%, transparent);
-      box-shadow: 0 10px 24px color-mix(in srgb, var(--c) 24%, transparent);
+      transform: translateY(-3px) scale(1.04);
+      border-color: color-mix(in srgb, var(--c) 72%, transparent);
+      background: linear-gradient(145deg, color-mix(in srgb, var(--c) 26%, transparent), color-mix(in srgb, var(--c2) 16%, transparent));
+      box-shadow: 0 12px 26px color-mix(in srgb, var(--c) 28%, transparent);
     }
     .indCard:hover .indIconBox svg,
     .indCard:focus-visible .indIconBox svg {
@@ -3828,6 +3833,12 @@
       letter-spacing: 0.14em;
       color: color-mix(in srgb, var(--c) 82%, #EAF1FF);
       opacity: 0.85;
+      transition: opacity 0.28s ease, color 0.28s ease;
+    }
+    .indCard:hover .indNum,
+    .indCard:focus-visible .indNum {
+      opacity: 1;
+      color: var(--c);
     }
     .indTitle {
       font-family: var(--display);
@@ -3894,6 +3905,12 @@
       color: var(--c);
       background: color-mix(in srgb, var(--c) 11%, transparent);
       border: 1px solid color-mix(in srgb, var(--c) 28%, transparent);
+      transition: background 0.28s ease, border-color 0.28s ease;
+    }
+    .indCard:hover .indTag,
+    .indCard:focus-visible .indTag {
+      background: color-mix(in srgb, var(--c) 18%, transparent);
+      border-color: color-mix(in srgb, var(--c) 45%, transparent);
     }
     /* Smooth initial icon & card entrance */
     .js .indSec:not(.is-in) .indIconBox {
@@ -3913,35 +3930,36 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
-    @media (max-width: 640px) {
-      .indSec { padding: 64px 0 72px; }
-      .indGrid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-      }
-      .indCard {
-        padding: 18px 16px;
-        border-radius: 16px;
-      }
-      .indTopRow { margin-bottom: 14px; }
-      .indIconBox { width: 44px; height: 44px; border-radius: 12px; }
-      .indIconBox svg { width: 22px; height: 22px; }
-      .indTitle { font-size: 1.06rem; }
-      .indDesc { font-size: 0.8rem; line-height: 1.48; margin-bottom: 14px; }
-      .indList li { font-size: 0.74rem; }
-      .indTagRow { display: none; }
-    }
-    @media (max-width: 420px) {
-      .indGrid {
-        grid-template-columns: 1fr;
+    @media (max-width: 767px) {
+      .indSec { padding: 56px 0 68px; }
+      .indHeadBar {
+        flex-direction: column;
+        align-items: flex-start;
         gap: 14px;
       }
-      .indTagRow { display: flex; }
+      .indGrid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .indCard {
+        padding: 22px 20px;
+        border-radius: 18px;
+      }
+      .indTopRow { margin-bottom: 16px; }
+      .indIconBox { width: 46px; height: 46px; border-radius: 12px; }
+      .indIconBox svg { width: 23px; height: 23px; }
+      .indTitle { font-size: 1.2rem; }
+      .indDesc { font-size: 0.86rem; line-height: 1.55; margin-bottom: 16px; }
+      .indList li { font-size: 0.8rem; }
+      .indTagRow { display: flex; margin-top: 14px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .indCard, .indCard::before, .indCard::after, .indIconBox, .indIconBox svg, .indTitle {
+      .indCard, .indCard::before, .indCard::after, .indIconBox, .indIconBox svg, .indTitle, .indNum, .indTag {
         transition: none !important;
         animation: none !important;
+      }
+      .indCard:hover, .indCard:focus-visible {
+        transform: none;
       }
       .js .indSec:not(.is-in) .indIconBox {
         opacity: 1;
@@ -4599,7 +4617,7 @@
             <ul class="indList">
               <li>POS &amp; GST-ready billing</li>
               <li>Multi-branch stock control</li>
-              <li>Supplier &amp; order workflows</li>
+              <li>Supplier &amp; purchase workflows</li>
             </ul>
             <div class="indTagRow" aria-hidden="true">
               <span class="indTag">POS</span>
@@ -4621,7 +4639,7 @@
               <span class="indNum">02</span>
             </div>
             <h3 class="indTitle">Healthcare</h3>
-            <p class="indDesc">Connected patient records linking front-desk registration, clinical diagnostics, pharmacy, and billing.</p>
+            <p class="indDesc">Connected clinical workflows linking front-desk registration, diagnostics, pharmacy, and insurance billing.</p>
             <ul class="indList">
               <li>Patient records &amp; scheduling</li>
               <li>Pharmacy &amp; lab integration</li>
@@ -4650,7 +4668,7 @@
               <span class="indNum">03</span>
             </div>
             <h3 class="indTitle">Banking &amp; Finance</h3>
-            <p class="indDesc">Secure, auditable systems for loan origination, KYC verification, ledgers, and financial reconciliation.</p>
+            <p class="indDesc">Secure, auditable platforms for loan origination, KYC verification, ledgers, and real-time reconciliation.</p>
             <ul class="indList">
               <li>Loan &amp; account lifecycle</li>
               <li>KYC &amp; approval automation</li>
@@ -4676,7 +4694,7 @@
               <span class="indNum">04</span>
             </div>
             <h3 class="indTitle">Electronics &amp; Manufacturing</h3>
-            <p class="indDesc">End-to-end production visibility connecting bills of materials, quality control, and serial warranty tracking.</p>
+            <p class="indDesc">End-to-end production visibility connecting bills of materials, quality gates, and serial warranty tracking.</p>
             <ul class="indList">
               <li>BOM &amp; production planning</li>
               <li>Component &amp; batch inventory</li>
