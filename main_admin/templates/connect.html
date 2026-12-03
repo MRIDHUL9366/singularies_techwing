@@ -1,0 +1,160 @@
+{% extends 'partials/subpage_base.html' %}
+
+{% block title %}Connect — Singularis Software Technologies{% endblock %}
+
+{% block extra_css %}
+  @property --j-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+  .cWrap {
+    position: relative; z-index: 1; max-width: 1440px; margin: 0 auto;
+    padding: clamp(32px, 5vh, 64px) var(--gut) clamp(48px, 7vh, 84px);
+    display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: clamp(32px, 5vw, 72px); align-items: center;
+  }
+  .cInfo h1 {
+    font-size: clamp(2.25rem, 4.8vw, 4rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; color: #EAF1FF;
+  }
+  .cInfo h1 span {
+    background: linear-gradient(90deg, #5B9BFF, #A9CBFF, #5B9BFF); background-size: 200% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent; animation: cFlow 5s linear infinite;
+  }
+  @keyframes cFlow { to { background-position: -200% 0; } }
+  .cLead { margin: 16px 0 28px; max-width: 52ch; font-size: clamp(0.96rem, 1.25vw, 1.12rem); line-height: 1.6; color: #CBD5E1; }
+  .cCards { display: flex; flex-direction: column; gap: 16px; }
+  .cCard {
+    width: fit-content; max-width: 100%;
+    background: rgba(8, 20, 48, 0.85); border: 1px solid rgba(140, 180, 255, 0.22);
+    border-radius: 18px; padding: 18px 22px;
+  }
+  .cCard small { display: block; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #94A3B8; margin-bottom: 10px; }
+  .cDirect { display: flex; flex-direction: column; gap: 6px; font-size: 0.96rem; color: #EAF1FF; }
+  .cDirect a:hover { color: #5B9BFF; }
+  .cSocial ul { display: flex; gap: 12px; list-style: none; flex-wrap: wrap; }
+  .cSocial a {
+    width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; color: #FFFFFF;
+    background: var(--b); border: 1px solid rgba(255, 255, 255, 0.16); transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .cSocial a:hover, .cSocial a:focus-visible { transform: translateY(-4px) scale(1.06); box-shadow: 0 10px 24px rgba(0,0,0,0.5); outline: none; }
+  .cSocial svg { width: 18px; height: 18px; fill: currentColor; }
+  .cSocial svg.cStroke { fill: none; stroke: currentColor; stroke-width: 2; }
+  .cLi { --b: #0A66C2; } .cX { --b: #000000; } .cGh { --b: #24292f; } .cFb { --b: #1877F2; } .cYt { --b: #FF0000; }
+  .cIg { background: linear-gradient(45deg, #f09433, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888); }
+
+  .cFormWrap {
+    position: relative; border-radius: 28px; padding: 1.5px;
+    background: conic-gradient(from var(--j-a), rgba(140, 180, 255, 0.14), #5B9BFF, rgba(140, 180, 255, 0.14) 40%, rgba(140, 180, 255, 0.14));
+    animation: cSpin 6s linear infinite;
+  }
+  @keyframes cSpin { to { --j-a: 360deg; } }
+  .cForm { background: #081430; border-radius: 27px; padding: clamp(20px, 3vh, 30px) clamp(18px, 2.2vw, 30px); display: grid; gap: 16px; }
+  .cRow { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .cField { display: grid; gap: 8px; min-width: 0; }
+  .cField label { font-size: 14px; font-weight: 600; color: #EAF1FF; }
+  .cField input, .cField select, .cField textarea {
+    font: inherit; color: #EAF1FF; background: #071635; border: 1px solid rgba(140, 180, 255, 0.22);
+    border-radius: 12px; padding: 12px 16px; width: 100%; min-width: 0; outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .cField select {
+    appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 40px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23fff' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 16px center;
+  }
+  .cField textarea { resize: vertical; min-height: 96px; }
+  .cField input:focus, .cField select:focus, .cField textarea:focus { border-color: #5B9BFF; box-shadow: 0 0 0 3px rgba(91, 155, 255, 0.25); }
+  .cActions { display: flex; align-items: center; justify-content: space-between; gap: 12px 16px; flex-wrap: wrap; }
+  .cBtn {
+    display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 999px;
+    background: #2563EB; color: #FFFFFF; font: inherit; font-size: 0.9rem; font-weight: 600; padding: 10px 20px; cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .cBtn:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(46, 139, 255, 0.5); }
+  .cNote { font-size: 0.82rem; color: #CBD5E1; display: flex; align-items: center; gap: 8px; }
+  .cDot { width: 8px; height: 8px; border-radius: 50%; background: #34d399; flex: none; }
+  @media (max-width: 900px) { .cWrap { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .cRow { grid-template-columns: 1fr; } .cActions { flex-direction: column; align-items: center; } }
+  @media (prefers-reduced-motion: reduce) { .cInfo h1 span, .cFormWrap { animation: none !important; } }
+{% endblock %}
+
+{% block content %}
+<main class="cWrap">
+  <div class="cInfo">
+    <span class="pageEyebrow">Connect</span>
+    <h1>Ready to build <span>what's next?</span></h1>
+    <p class="cLead">Tell us about your project, timeline, or technical challenge. Our engineering team responds within one business day.</p>
+    <div class="cCards">
+      <div class="cCard">
+        <small>Business enquiry</small>
+        <div class="cDirect">
+          <a href="mailto:hello@singularissoftware.in">hello@singularissoftware.in</a>
+          <a href="tel:+910000000000">+91 00000 00000</a>
+        </div>
+      </div>
+      <nav class="cCard cSocial" aria-label="Singularis on social media">
+        <small>Follow us</small>
+        <ul>
+          <li><a href="https://www.linkedin.com/company/YOUR-PAGE" target="_blank" rel="noopener" class="cLi" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a></li>
+          <li><a href="https://x.com/YOUR-HANDLE" target="_blank" rel="noopener" class="cX" aria-label="X" title="X"><svg viewBox="0 0 24 24"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.58-6.63 7.58H.49l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93zm-1.29 19.5h2.04L6.48 3.24H4.3l13.31 17.41z"/></svg></a></li>
+          <li><a href="https://github.com/YOUR-ORG" target="_blank" rel="noopener" class="cGh" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg></a></li>
+          <li><a href="https://www.instagram.com/YOUR-HANDLE" target="_blank" rel="noopener" class="cIg" aria-label="Instagram" title="Instagram"><svg class="cStroke" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a></li>
+          <li><a href="https://www.facebook.com/YOUR-PAGE" target="_blank" rel="noopener" class="cFb" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.7 4.53-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07"/></svg></a></li>
+          <li><a href="https://www.youtube.com/@YOUR-CHANNEL" target="_blank" rel="noopener" class="cYt" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <div class="cFormWrap">
+    <form class="cForm" id="cContactForm">
+      <div class="cRow">
+        <div class="cField">
+          <label for="ccName">Your Name</label>
+          <input id="ccName" name="name" autocomplete="name" type="text" placeholder="Alex Thomas" required>
+        </div>
+        <div class="cField">
+          <label for="ccEmail">Work Email</label>
+          <input id="ccEmail" name="email" autocomplete="email" type="email" placeholder="alex@company.com" required>
+        </div>
+      </div>
+      <div class="cField">
+        <label for="ccService">What are you building?</label>
+        <select id="ccService" name="service">
+          <option value="Web Apps & Portals">Web Apps &amp; Portals</option>
+          <option value="Mobile Apps">Mobile Apps</option>
+          <option value="Enterprise Software">Enterprise Software</option>
+          <option value="Cloud & DevOps">Cloud &amp; DevOps</option>
+          <option value="Something else">Something else</option>
+        </select>
+      </div>
+      <div class="cField">
+        <label for="ccMsg">Project Brief</label>
+        <textarea id="ccMsg" name="message" placeholder="Share your goals, key workflows, or timeline..." required></textarea>
+      </div>
+      <div class="cActions">
+        <button class="cBtn" type="submit">Send message &rarr;</button>
+        <span class="cNote" id="cFormNote"><i class="cDot" aria-hidden="true"></i>Direct response within 24 hours.</span>
+      </div>
+    </form>
+  </div>
+</main>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  (function () {
+    var form = document.getElementById('cContactForm');
+    var note = document.getElementById('cFormNote');
+    if (form && note) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = (document.getElementById('ccName') || {}).value || '';
+        var email = (document.getElementById('ccEmail') || {}).value || '';
+        var service = (document.getElementById('ccService') || {}).value || '';
+        var msg = (document.getElementById('ccMsg') || {}).value || '';
+        var subject = encodeURIComponent('Project Inquiry (' + service + ') - ' + name);
+        var body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\nService: ' + service + '\n\n' + msg);
+        window.location.href = 'mailto:hello@singularissoftware.in?subject=' + subject + '&body=' + body;
+        note.textContent = 'Opening your email client to send directly to hello@singularissoftware.in.';
+      });
+    }
+  })();
+</script>
+{% endblock %}

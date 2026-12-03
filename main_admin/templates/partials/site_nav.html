@@ -1,0 +1,22 @@
+{% load static %}
+  <!-- ==========================================================================
+     1. COMMON NAVIGATION HEADER
+     ========================================================================== -->
+  <header class="nav" id="nav">
+    <div class="wrap">
+      <a href="{% url 'main_admin:home_landing' %}" class="logo" aria-label="Singularis Software home">
+        <img id="navLogo" src="{% static 'images/logo.png' %}" alt="Singularis logo">Singularis <span>Software</span>
+      </a>
+      <div class="nav-right">
+        <a class="btn btn-blue nav-talk-btn" href="{% url 'main_admin:connect' %}">Let's talk</a>
+        <button class="menuBtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel"
+          aria-label="Open menu">
+          <span>Menu</span>
+          <span class="burger" aria-hidden="true"><i></i><i></i></span>
+        </button>
+      </div>
+    </div>
+    <div class="nav-wipe" id="navWipe" aria-hidden="true"></div>
+  </header>
+
+  {% include 'partials/drawer.html' %}
