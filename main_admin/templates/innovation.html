@@ -1,48 +1,1130 @@
 {% extends 'partials/subpage_base.html' %}
+{% load static %}
 
 {% block title %}Innovation — Singularis Software Technologies{% endblock %}
 
+{% block extra_css %}
+  :root {
+    --inno-void: #071635;
+    --inno-navy: #0A2240;
+    --inno-surface: #081430;
+    --inno-surface-2: #0D234A;
+    --inno-line: rgba(140, 180, 255, 0.16);
+    --inno-line-2: rgba(140, 180, 255, 0.3);
+    --inno-blue: #5B9BFF;
+    --inno-cyan: #22B8F0;
+    --inno-ink: #EAF1FF;
+    --inno-muted: #CBD5E1;
+    --inno-soft: #94A3B8;
+    --inno-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .innoPage {
+    position: relative;
+    z-index: 1;
+    color: var(--inno-ink);
+    font-family: var(--body);
+    overflow-x: clip;
+  }
+
+  .innoPage .innoWrap {
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+  }
+
+  .innoPage h1,
+  .innoPage h2,
+  .innoPage h3 {
+    font-family: var(--display);
+    letter-spacing: -0.025em;
+    color: #FFFFFF;
+  }
+
+  .innoPage .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--display);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--inno-blue);
+    margin-bottom: 0.9rem;
+  }
+  .innoPage .eyebrow::before {
+    content: "";
+    width: 24px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--inno-blue), var(--inno-cyan));
+  }
+
+  .innoPage .secHead {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.25rem 2rem;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+  .innoPage .secTitle {
+    font-size: clamp(1.85rem, 3.6vw, 2.9rem);
+    line-height: 1.1;
+  }
+  .innoPage .secTitle span {
+    background: linear-gradient(95deg, #5B9BFF 0%, #22B8F0 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+  .innoPage .secLead {
+    max-width: 48ch;
+    font-size: 1rem;
+    color: var(--inno-muted);
+    line-height: 1.65;
+  }
+
+  /* =========================================================================
+     HERO SECTION
+     ========================================================================= */
+  .innoPage .innoHero {
+    padding: clamp(3rem, 7vw, 5.5rem) 0 clamp(2.75rem, 5vw, 4.5rem);
+    border-bottom: 1px solid var(--inno-line);
+    background:
+      radial-gradient(ellipse 55% 65% at 88% 20%, rgba(31, 95, 224, 0.22), transparent 72%),
+      radial-gradient(ellipse 45% 55% at 10% 80%, rgba(34, 184, 240, 0.12), transparent 72%);
+  }
+  .innoPage .heroGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    gap: clamp(2rem, 4.5vw, 4rem);
+    align-items: center;
+  }
+  .innoPage .heroTitle {
+    font-size: clamp(2.35rem, 4.8vw, 4.35rem);
+    line-height: 1.04;
+    margin-bottom: 1.35rem;
+  }
+  .innoPage .heroTitle span {
+    background: linear-gradient(100deg, #5B9BFF 10%, #A9CBFF 48%, #22B8F0 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+  .innoPage .heroLead {
+    max-width: 54ch;
+    font-size: clamp(1rem, 1.25vw, 1.12rem);
+    color: var(--inno-muted);
+    line-height: 1.68;
+    margin-bottom: 2rem;
+  }
+  .innoPage .heroBtns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    align-items: center;
+  }
+  .innoPage .btnPrimary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 0.9rem 1.65rem;
+    border-radius: 999px;
+    background: var(--grad);
+    color: #FFFFFF;
+    font-family: var(--display);
+    font-size: 0.94rem;
+    font-weight: 700;
+    box-shadow: 0 10px 26px rgba(31, 95, 224, 0.36);
+    transition: transform 0.25s var(--inno-ease), box-shadow 0.25s, background 0.25s;
+  }
+  .innoPage .btnPrimary:hover {
+    background: var(--grad-hv);
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px rgba(46, 139, 255, 0.5);
+  }
+  .innoPage .btnGhost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.88rem 1.5rem;
+    border-radius: 999px;
+    background: rgba(8, 20, 48, 0.85);
+    border: 1px solid var(--inno-line-2);
+    color: var(--inno-ink);
+    font-family: var(--display);
+    font-size: 0.92rem;
+    font-weight: 600;
+    transition: border-color 0.25s, color 0.25s, transform 0.25s var(--inno-ease);
+  }
+  .innoPage .btnGhost:hover {
+    border-color: var(--inno-blue);
+    color: #FFFFFF;
+    transform: translateY(-2px);
+  }
+
+  /* Hero Architecture Card */
+  .innoPage .archPanel {
+    background: linear-gradient(160deg, rgba(10, 34, 64, 0.95), rgba(8, 20, 48, 0.92));
+    border: 1px solid var(--inno-line-2);
+    border-radius: 22px;
+    padding: clamp(1.35rem, 2.8vw, 2rem);
+    box-shadow: 0 26px 56px -28px rgba(0, 0, 0, 0.65);
+  }
+  .innoPage .archTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1.15rem;
+    border-bottom: 1px solid var(--inno-line);
+  }
+  .innoPage .archTop span {
+    font-family: var(--display);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--inno-cyan);
+  }
+  .innoPage .archStatus {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.8rem;
+    color: var(--inno-muted);
+  }
+  .innoPage .archStatus i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #34D399;
+    box-shadow: 0 0 10px rgba(52, 211, 153, 0.6);
+  }
+  .innoPage .archPillars {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.85rem;
+  }
+  .innoPage .archTile {
+    background: rgba(7, 22, 53, 0.78);
+    border: 1px solid var(--inno-line);
+    border-radius: 14px;
+    padding: 1rem;
+    transition: border-color 0.25s, transform 0.25s var(--inno-ease);
+  }
+  .innoPage .archTile:hover {
+    border-color: var(--inno-blue);
+    transform: translateY(-2px);
+  }
+  .innoPage .archTile small {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--inno-blue);
+    margin-bottom: 0.3rem;
+  }
+  .innoPage .archTile h3 {
+    font-size: 0.98rem;
+    margin-bottom: 0.25rem;
+  }
+  .innoPage .archTile p {
+    font-size: 0.82rem;
+    color: var(--inno-soft);
+    line-height: 1.48;
+  }
+  .innoPage .archStats {
+    margin-top: 1.15rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--inno-line);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+  }
+  .innoPage .archStats strong {
+    display: block;
+    font-family: var(--display);
+    font-size: 1.25rem;
+    color: #FFFFFF;
+  }
+  .innoPage .archStats span {
+    font-size: 0.78rem;
+    color: var(--inno-soft);
+  }
+
+  /* =========================================================================
+     SECTION 01 – INDUSTRIES WE WORK IN
+     ========================================================================= */
+  .innoPage .innoSection {
+    padding: clamp(3.25rem, 6.5vw, 5.25rem) 0;
+    border-bottom: 1px solid var(--inno-line);
+  }
+  .innoPage .innoSection--deep {
+    background: linear-gradient(180deg, rgba(10, 34, 64, 0.48) 0%, rgba(7, 22, 53, 0.92) 100%);
+  }
+  .innoPage .indGrid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  .innoPage .indCard {
+    background: linear-gradient(165deg, #0A2240 0%, #081430 100%);
+    border: 1px solid var(--inno-line);
+    border-radius: 20px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s var(--inno-ease), border-color 0.3s, box-shadow 0.3s;
+  }
+  .innoPage .indCard:hover {
+    transform: translateY(-5px);
+    border-color: var(--inno-blue);
+    box-shadow: 0 22px 44px -26px rgba(31, 95, 224, 0.65);
+  }
+  .innoPage .indTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.2rem;
+  }
+  .innoPage .indIcon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: rgba(31, 95, 224, 0.16);
+    border: 1px solid rgba(91, 155, 255, 0.32);
+    color: var(--inno-cyan);
+    display: grid;
+    place-items: center;
+    transition: background 0.25s, color 0.25s, border-color 0.25s;
+  }
+  .innoPage .indCard:hover .indIcon {
+    background: var(--grad);
+    border-color: transparent;
+    color: #FFFFFF;
+  }
+  .innoPage .indIcon svg {
+    width: 22px;
+    height: 22px;
+  }
+  .innoPage .indNum {
+    font-family: var(--display);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--inno-blue);
+    letter-spacing: 0.08em;
+  }
+  .innoPage .indCard h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.55rem;
+  }
+  .innoPage .indCard > p {
+    font-size: 0.92rem;
+    color: var(--inno-muted);
+    line-height: 1.58;
+    margin-bottom: 1rem;
+  }
+  .innoPage .indList {
+    list-style: none;
+    display: grid;
+    gap: 0.45rem;
+    margin-bottom: 1.25rem;
+    font-size: 0.86rem;
+    color: var(--inno-soft);
+  }
+  .innoPage .indList li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .innoPage .indList li::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--inno-cyan);
+    flex-shrink: 0;
+  }
+  .innoPage .tagRow {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .innoPage .miniTag {
+    padding: 0.28rem 0.65rem;
+    border-radius: 999px;
+    background: rgba(7, 22, 53, 0.85);
+    border: 1px solid var(--inno-line);
+    color: var(--inno-ink);
+    font-size: 0.74rem;
+    font-weight: 600;
+  }
+
+  /* =========================================================================
+     SECTION 02 – PROJECTS WE ENGINEER
+     ========================================================================= */
+  .innoPage .filterBar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-bottom: 2rem;
+  }
+  .innoPage .filterBtn {
+    padding: 0.58rem 1.15rem;
+    border-radius: 999px;
+    background: rgba(8, 20, 48, 0.85);
+    border: 1px solid var(--inno-line-2);
+    color: var(--inno-muted);
+    font-family: var(--display);
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.2s;
+  }
+  .innoPage .filterBtn:hover {
+    border-color: var(--inno-blue);
+    color: #FFFFFF;
+    transform: translateY(-1px);
+  }
+  .innoPage .filterBtn.is-active {
+    background: var(--grad);
+    border-color: transparent;
+    color: #FFFFFF;
+    box-shadow: 0 8px 20px -8px rgba(31, 95, 224, 0.65);
+  }
+
+  .innoPage .projGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.35rem;
+  }
+  .innoPage .projCard {
+    background: var(--inno-surface);
+    border: 1px solid var(--inno-line);
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s var(--inno-ease), border-color 0.3s, box-shadow 0.3s;
+  }
+  .innoPage .projCard.is-hidden { display: none; }
+  .innoPage .projCard:hover {
+    transform: translateY(-5px);
+    border-color: var(--inno-blue);
+    box-shadow: 0 24px 48px -26px rgba(31, 95, 224, 0.62);
+  }
+  .innoPage .projVisual {
+    position: relative;
+    aspect-ratio: 16 / 9.5;
+    overflow: hidden;
+    background: linear-gradient(145deg, #0A2240 0%, #133763 100%);
+    border-bottom: 1px solid var(--inno-line);
+  }
+  .innoPage .projVisual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.72;
+    transition: transform 0.6s var(--inno-ease), opacity 0.3s;
+  }
+  .innoPage .projCard:hover .projVisual img {
+    transform: scale(1.05);
+    opacity: 0.88;
+  }
+  .innoPage .projVisual::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(7, 22, 53, 0.15) 0%, rgba(8, 20, 48, 0.88) 100%);
+  }
+  .innoPage .projSector {
+    position: absolute;
+    left: 1rem;
+    bottom: 0.9rem;
+    z-index: 2;
+    padding: 0.3rem 0.72rem;
+    border-radius: 999px;
+    background: rgba(10, 34, 64, 0.9);
+    border: 1px solid rgba(91, 155, 255, 0.45);
+    color: var(--inno-cyan);
+    font-family: var(--display);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .innoPage .projBody {
+    padding: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .innoPage .projBody h3 {
+    font-size: 1.22rem;
+    line-height: 1.22;
+    margin-bottom: 0.55rem;
+  }
+  .innoPage .projBody p {
+    font-size: 0.92rem;
+    color: var(--inno-muted);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+  .innoPage .projOutcome {
+    margin-top: auto;
+    padding-top: 0.85rem;
+    margin-bottom: 0.9rem;
+    border-top: 1px solid var(--inno-line);
+    font-size: 0.82rem;
+    color: #A9CBFF;
+    font-weight: 600;
+  }
+
+  /* =========================================================================
+     SECTION 03 – TOOLS & TECHNOLOGIES WE USE
+     ========================================================================= */
+  .innoPage .toolsGrid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.1rem;
+  }
+  .innoPage .toolCard {
+    background: linear-gradient(160deg, rgba(10, 34, 64, 0.88), rgba(8, 20, 48, 0.95));
+    border: 1px solid var(--inno-line);
+    border-radius: 16px;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    transition: transform 0.25s var(--inno-ease), border-color 0.25s, box-shadow 0.25s;
+  }
+  .innoPage .toolCard.is-hidden { display: none; }
+  .innoPage .toolCard:hover {
+    transform: translateY(-4px);
+    border-color: var(--inno-cyan);
+    box-shadow: 0 18px 36px -22px rgba(34, 184, 240, 0.45);
+  }
+  .innoPage .toolHead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .innoPage .toolBadge {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: rgba(31, 95, 224, 0.16);
+    border: 1px solid rgba(91, 155, 255, 0.3);
+    display: grid;
+    place-items: center;
+    font-family: var(--display);
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--inno-cyan);
+    letter-spacing: 0.04em;
+  }
+  .innoPage .toolCat {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--inno-blue);
+  }
+  .innoPage .toolCard h3 {
+    font-size: 1.12rem;
+  }
+  .innoPage .toolCard p {
+    font-size: 0.86rem;
+    color: var(--inno-muted);
+    line-height: 1.52;
+  }
+
+  /* =========================================================================
+     SECTION 04 – CTA BAND
+     ========================================================================= */
+  .innoPage .ctaSection {
+    padding: clamp(3rem, 6vw, 4.5rem) 0;
+  }
+  .innoPage .ctaBox {
+    background: linear-gradient(125deg, #0A2240 0%, #103266 60%, #081430 100%);
+    border: 1px solid var(--inno-line-2);
+    border-radius: 24px;
+    padding: clamp(2rem, 4.5vw, 3.5rem);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.75rem;
+    box-shadow: 0 28px 56px -28px rgba(0, 0, 0, 0.65);
+  }
+  .innoPage .ctaBox h2 {
+    font-size: clamp(1.75rem, 3.4vw, 2.55rem);
+    margin-bottom: 0.55rem;
+  }
+  .innoPage .ctaBox p {
+    max-width: 48ch;
+    color: var(--inno-muted);
+    font-size: 1rem;
+  }
+  .innoPage .ctaActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+
+  /* Reveal Animation */
+  .innoPage .innoReveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.65s var(--inno-ease), transform 0.65s var(--inno-ease);
+  }
+  .innoPage .innoReveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (max-width: 1120px) {
+    .innoPage .indGrid,
+    .innoPage .toolsGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .innoPage .projGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 900px) {
+    .innoPage .heroGrid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .innoPage .indGrid,
+    .innoPage .projGrid,
+    .innoPage .toolsGrid,
+    .innoPage .archPillars { grid-template-columns: 1fr; }
+    .innoPage .archStats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .innoPage .innoReveal { opacity: 1; transform: none; transition: none; }
+    .innoPage *, .innoPage *::before, .innoPage *::after { transition-duration: 0.01ms !important; }
+  }
+{% endblock %}
+
 {% block content %}
-<main class="subMain">
-  <span class="pageEyebrow">Innovation</span>
-  <h1 class="pageTitle">Modern stacks, <span>engineered for scale.</span></h1>
-  <p class="pageLead">
-    From resilient cloud backends and real-time data pipelines to applied AI and cross-platform mobile experiences, we choose proven, maintainable technologies tailored to each workload.
-  </p>
+<div class="innoPage">
+  <!-- =======================================================================
+       HERO
+       ======================================================================= -->
+  <section class="innoHero" aria-labelledby="innoHeroTitle">
+    <div class="innoWrap heroGrid">
+      <div>
+        <span class="eyebrow">Innovation &amp; Engineering</span>
+        <h1 id="innoHeroTitle" class="heroTitle">
+          Modern stacks, <span>engineered for real industries.</span>
+        </h1>
+        <p class="heroLead">
+          From multi-branch retail platforms and clinical hospital suites to banking ledgers and manufacturing traceability, Singularis pairs deep domain understanding with dependable software architecture.
+        </p>
+        <div class="heroBtns">
+          <a class="btnPrimary" href="#projects">Explore Projects &rarr;</a>
+          <a class="btnGhost" href="#industries">Industries &amp; Tools</a>
+        </div>
+      </div>
 
-  <div class="subGrid">
-    <article class="subCard">
-      <small>01 / Architecture</small>
-      <h3>Cloud-Native &amp; Microservices</h3>
-      <p>Containerized services, zero-downtime deployments, and automated CI/CD pipelines built for predictable uptime under heavy load.</p>
-    </article>
-    <article class="subCard">
-      <small>02 / Intelligence</small>
-      <h3>Applied AI &amp; Automation</h3>
-      <p>Practical machine learning, document intelligence, and workflow automation integrated directly into existing enterprise tools.</p>
-    </article>
-    <article class="subCard">
-      <small>03 / Interfaces</small>
-      <h3>Responsive Web &amp; Mobile</h3>
-      <p>Accessible, fast-loading frontends and offline-capable mobile apps designed for clarity on every screen size.</p>
-    </article>
-    <article class="subCard">
-      <small>04 / Reliability</small>
-      <h3>Security &amp; Observability</h3>
-      <p>Role-based access control, encrypted data flows, structured logging, and proactive performance monitoring from day one.</p>
-    </article>
-  </div>
+      <aside class="archPanel" aria-label="Engineering pillars overview">
+        <div class="archTop">
+          <span>Architecture Focus</span>
+          <div class="archStatus"><i aria-hidden="true"></i>Production Ready</div>
+        </div>
+        <div class="archPillars">
+          <div class="archTile">
+            <small>01 / Cloud</small>
+            <h3>Resilient Backends</h3>
+            <p>Modular Python/Django services designed for high concurrency and uptime.</p>
+          </div>
+          <div class="archTile">
+            <small>02 / Intelligence</small>
+            <h3>Applied AI Workflows</h3>
+            <p>Practical document automation and forecasting integrated into daily operations.</p>
+          </div>
+          <div class="archTile">
+            <small>03 / Interfaces</small>
+            <h3>Web &amp; Mobile Apps</h3>
+            <p>Fast React portals and offline-capable Android/Flutter field apps.</p>
+          </div>
+          <div class="archTile">
+            <small>04 / Trust</small>
+            <h3>Security First</h3>
+            <p>Role-based permissions, audit trails, and encrypted pipelines by default.</p>
+          </div>
+        </div>
+        <div class="archStats">
+          <div><strong>4+</strong><span>Core Industries</span></div>
+          <div><strong>12+</strong><span>Core Tools</span></div>
+          <div><strong>2009</strong><span>Building Since</span></div>
+        </div>
+      </aside>
+    </div>
+  </section>
 
-  <h2 class="subSectionTitle">Technology <span>Ecosystem</span></h2>
-  <div class="pillList">
-    <span class="pill">Python &amp; Django</span>
-    <span class="pill">React &amp; Next.js</span>
-    <span class="pill">TypeScript</span>
-    <span class="pill">Flutter &amp; Kotlin</span>
-    <span class="pill">PostgreSQL &amp; Redis</span>
-    <span class="pill">Docker &amp; Kubernetes</span>
-    <span class="pill">AWS &amp; Cloud Infrastructure</span>
-    <span class="pill">PyTorch &amp; Data Pipelines</span>
-  </div>
-</main>
+  <!-- =======================================================================
+       01. INDUSTRIES WE WORK IN
+       ======================================================================= -->
+  <section id="industries" class="innoSection innoSection--deep" aria-labelledby="industriesHeading">
+    <div class="innoWrap">
+      <div class="secHead innoReveal">
+        <div>
+          <span class="eyebrow">Industries We Serve</span>
+          <h2 id="industriesHeading" class="secTitle">Four core industries. <span>One connected approach.</span></h2>
+        </div>
+        <p class="secLead">Purpose-built enterprise software tailored for sectors where reliability, regulatory compliance, and real-time operational visibility matter most.</p>
+      </div>
+
+      <div class="indGrid">
+        <article class="indCard innoReveal">
+          <div class="indTop">
+            <div class="indIcon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+                <path d="M3 6h18" />
+                <path d="M16 10a4 4 0 0 1-8 0" />
+              </svg>
+            </div>
+            <span class="indNum">01</span>
+          </div>
+          <h3>Retail &amp; Distribution</h3>
+          <p>Unified billing counters, real-time inventory sync, and distributor portals across every branch and warehouse.</p>
+          <ul class="indList">
+            <li>POS &amp; GST-ready invoicing</li>
+            <li>Multi-branch stock &amp; reorder control</li>
+            <li>Supplier &amp; loyalty workflows</li>
+          </ul>
+          <div class="tagRow">
+            <span class="miniTag">POS</span>
+            <span class="miniTag">Inventory</span>
+            <span class="miniTag">Distribution</span>
+          </div>
+        </article>
+
+        <article class="indCard innoReveal">
+          <div class="indTop">
+            <div class="indIcon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                <path d="M12 7v6" />
+                <path d="M9 10h6" />
+              </svg>
+            </div>
+            <span class="indNum">02</span>
+          </div>
+          <h3>Healthcare</h3>
+          <p>Connected clinical systems linking reception, electronic medical records, diagnostics, pharmacy, and billing.</p>
+          <ul class="indList">
+            <li>Patient queues &amp; appointment EMR</li>
+            <li>Pharmacy batch &amp; lab integration</li>
+            <li>Insurance &amp; billing reconciliation</li>
+          </ul>
+          <div class="tagRow">
+            <span class="miniTag">EMR</span>
+            <span class="miniTag">Pharmacy</span>
+            <span class="miniTag">Diagnostics</span>
+          </div>
+        </article>
+
+        <article class="indCard innoReveal">
+          <div class="indTop">
+            <div class="indIcon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 22h18" />
+                <path d="M6 18v-7M10 18v-7M14 18v-7M18 18v-7" />
+                <path d="m12 2 9 5H3l9-5Z" />
+              </svg>
+            </div>
+            <span class="indNum">03</span>
+          </div>
+          <h3>Banking &amp; Finance</h3>
+          <p>Auditable financial workflows engineered for loan origination, KYC checks, ledgers, and compliance reporting.</p>
+          <ul class="indList">
+            <li>Loan lifecycle &amp; collections tracking</li>
+            <li>KYC &amp; multi-tier approval routing</li>
+            <li>Granular access &amp; audit logs</li>
+          </ul>
+          <div class="tagRow">
+            <span class="miniTag">Ledgers</span>
+            <span class="miniTag">KYC</span>
+            <span class="miniTag">Compliance</span>
+          </div>
+        </article>
+
+        <article class="indCard innoReveal">
+          <div class="indTop">
+            <div class="indIcon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="16" height="16" x="4" y="4" rx="2" />
+                <rect width="6" height="6" x="9" y="9" rx="1" />
+                <path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2" />
+              </svg>
+            </div>
+            <span class="indNum">04</span>
+          </div>
+          <h3>Electronics &amp; Manufacturing</h3>
+          <p>Production floor visibility unifying bills of materials, batch inventory, quality gates, and serial warranty lookups.</p>
+          <ul class="indList">
+            <li>BOM &amp; assembly line scheduling</li>
+            <li>Raw component batch traceability</li>
+            <li>QC inspections &amp; warranty tracking</li>
+          </ul>
+          <div class="tagRow">
+            <span class="miniTag">BOM</span>
+            <span class="miniTag">Quality</span>
+            <span class="miniTag">Traceability</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       02. PROJECTS WE DELIVER
+       ======================================================================= -->
+  <section id="projects" class="innoSection" aria-labelledby="projectsHeading">
+    <div class="innoWrap">
+      <div class="secHead innoReveal">
+        <div>
+          <span class="eyebrow">Selected Projects</span>
+          <h2 id="projectsHeading" class="secTitle">Solutions built <span>for live operations.</span></h2>
+        </div>
+        <p class="secLead">Filter by domain to explore the enterprise platforms, automation pipelines, and mobile products delivered by our teams.</p>
+      </div>
+
+      <div class="filterBar" id="projFilters" role="tablist" aria-label="Filter projects by industry">
+        <button type="button" class="filterBtn is-active" data-filter="all" aria-pressed="true">All Projects</button>
+        <button type="button" class="filterBtn" data-filter="retail" aria-pressed="false">Retail</button>
+        <button type="button" class="filterBtn" data-filter="healthcare" aria-pressed="false">Healthcare</button>
+        <button type="button" class="filterBtn" data-filter="finance" aria-pressed="false">Finance</button>
+        <button type="button" class="filterBtn" data-filter="manufacturing" aria-pressed="false">Manufacturing</button>
+        <button type="button" class="filterBtn" data-filter="ai" aria-pressed="false">AI &amp; Cloud</button>
+      </div>
+
+      <div class="projGrid" id="projGrid">
+        <article class="projCard innoReveal" data-category="retail">
+          <div class="projVisual">
+            <img src="{% static 'images/company_delivery.jpg' %}" alt="Multi-branch retail billing and inventory platform" loading="lazy" />
+            <span class="projSector">Retail &amp; Distribution</span>
+          </div>
+          <div class="projBody">
+            <h3>Multi-Branch POS &amp; Inventory Suite</h3>
+            <p>Centralized billing counters, GST tax compliance, and real-time stock transfers connecting retail stores and warehouses.</p>
+            <div class="projOutcome">Unified billing + instant branch stock sync</div>
+            <div class="tagRow">
+              <span class="miniTag">Python</span>
+              <span class="miniTag">Django</span>
+              <span class="miniTag">PostgreSQL</span>
+              <span class="miniTag">React</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="projCard innoReveal" data-category="healthcare">
+          <div class="projVisual">
+            <img src="{% static 'images/company_approach.jpg' %}" alt="Connected hospital and clinic clinical management system" loading="lazy" />
+            <span class="projSector">Healthcare</span>
+          </div>
+          <div class="projBody">
+            <h3>Clinical Hospital &amp; Pharmacy Platform</h3>
+            <p>End-to-end patient registration, doctor consultation notes, lab report routing, and pharmacy expiry tracking in one portal.</p>
+            <div class="projOutcome">Streamlined OP flow from reception to pharmacy</div>
+            <div class="tagRow">
+              <span class="miniTag">Django</span>
+              <span class="miniTag">React</span>
+              <span class="miniTag">PostgreSQL</span>
+              <span class="miniTag">Docker</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="projCard innoReveal" data-category="finance">
+          <div class="projVisual">
+            <img src="{% static 'images/company_hero.jpg' %}" alt="Financial loan origination and compliance ledger portal" loading="lazy" />
+            <span class="projSector">Banking &amp; Finance</span>
+          </div>
+          <div class="projBody">
+            <h3>Loan Origination &amp; Audit Ledger Engine</h3>
+            <p>Structured digital KYC verification, multi-stage credit approvals, and immutable reconciliation trails for NBFC workflows.</p>
+            <div class="projOutcome">Full approval auditability &amp; role governance</div>
+            <div class="tagRow">
+              <span class="miniTag">Python</span>
+              <span class="miniTag">PostgreSQL</span>
+              <span class="miniTag">AWS</span>
+              <span class="miniTag">JavaScript</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="projCard innoReveal" data-category="manufacturing">
+          <div class="projVisual">
+            <img src="{% static 'images/company_engineering.jpg' %}" alt="Manufacturing production planning and QC portal" loading="lazy" />
+            <span class="projSector">Electronics &amp; Manufacturing</span>
+          </div>
+          <div class="projBody">
+            <h3>BOM Production &amp; Serial Traceability</h3>
+            <p>Component procurement tracking, shop-floor assembly checkpoints, QR serial assignment, and service warranty history.</p>
+            <div class="projOutcome">Unit-level serial tracking across assembly lines</div>
+            <div class="tagRow">
+              <span class="miniTag">Kotlin</span>
+              <span class="miniTag">Android</span>
+              <span class="miniTag">Django</span>
+              <span class="miniTag">Docker</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="projCard innoReveal" data-category="ai">
+          <div class="projVisual">
+            <img src="{% static 'images/culture_workspace.jpg' %}" alt="Automated document intelligence and forecasting pipeline" loading="lazy" />
+            <span class="projSector">AI &amp; Automation</span>
+          </div>
+          <div class="projBody">
+            <h3>Intelligent Document &amp; Forecasting Suite</h3>
+            <p>Automated invoice parsing, anomaly detection, and demand forecasting models connected directly into ERP tables.</p>
+            <div class="projOutcome">Automated extraction replacing manual entry</div>
+            <div class="tagRow">
+              <span class="miniTag">TensorFlow</span>
+              <span class="miniTag">Pandas</span>
+              <span class="miniTag">NumPy</span>
+              <span class="miniTag">Python</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="projCard innoReveal" data-category="ai">
+          <div class="projVisual">
+            <img src="{% static 'images/culture_team.jpg' %}" alt="Offline-ready field operations and leadership mobile app" loading="lazy" />
+            <span class="projSector">Cloud &amp; Mobile</span>
+          </div>
+          <div class="projBody">
+            <h3>Field Force Sync &amp; Executive Analytics</h3>
+            <p>Offline-resilient mobile order capture for distribution reps paired with live regional KPI dashboards hosted on AWS.</p>
+            <div class="projOutcome">Zero-loss offline capture with automatic cloud sync</div>
+            <div class="tagRow">
+              <span class="miniTag">Kotlin</span>
+              <span class="miniTag">Android</span>
+              <span class="miniTag">AWS</span>
+              <span class="miniTag">React</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       03. TOOLS & TECHNOLOGIES WE USE
+       ======================================================================= -->
+  <section id="tools" class="innoSection innoSection--deep" aria-labelledby="toolsHeading">
+    <div class="innoWrap">
+      <div class="secHead innoReveal">
+        <div>
+          <span class="eyebrow">Tools We Use</span>
+          <h2 id="toolsHeading" class="secTitle">Proven tools, <span>integrated cleanly.</span></h2>
+        </div>
+        <p class="secLead">Every layer of our stack is selected for long-term maintainability, performance, and clean integration across web, mobile, cloud, and data workloads.</p>
+      </div>
+
+      <div class="filterBar" id="toolFilters" role="tablist" aria-label="Filter tools by stack category">
+        <button type="button" class="filterBtn is-active" data-tool-filter="all" aria-pressed="true">All Tools</button>
+        <button type="button" class="filterBtn" data-tool-filter="backend" aria-pressed="false">Backend &amp; Data</button>
+        <button type="button" class="filterBtn" data-tool-filter="frontend" aria-pressed="false">Web &amp; Mobile</button>
+        <button type="button" class="filterBtn" data-tool-filter="ai" aria-pressed="false">AI &amp; Analytics</button>
+        <button type="button" class="filterBtn" data-tool-filter="cloud" aria-pressed="false">Cloud &amp; DevOps</button>
+      </div>
+
+      <div class="toolsGrid" id="toolsGrid">
+        <article class="toolCard innoReveal" data-tool-cat="backend">
+          <div class="toolHead">
+            <span class="toolBadge">PY</span>
+            <span class="toolCat">Backend</span>
+          </div>
+          <h3>Python</h3>
+          <p>Core server logic, API integrations, financial calculations, and data automation scripts.</p>
+        </article>
+
+        <article class="toolCard innoReveal" data-tool-cat="backend">
+          <div class="toolHead">
+            <span class="toolBadge">DJ</span>
+            <span class="toolCat">Backend</span>
+          </div>
+          <h3>Django</h3>
+          <p>Enterprise web applications, REST backends, authentication, and admin operations portals.</p>
+        </article>
+
+        <article class="toolCard innoReveal" data-tool-cat="frontend">
+          <div class="toolHead">
+            <span class="toolBadge">RE</span>
+            <span class="toolCat">Frontend</span>
+          </div>
+          <h3>React</h3>
+          <p>Interactive dashboards, responsive SaaS workspaces, and real-time billing interfaces.</p>
+        </article>
+
+        <article class="toolCard innoReveal" data-tool-cat="frontend">
+          <div class="toolHead">
+            <span class="toolBadge">JS</span>
+            <span class="toolCat">Frontend</span>
+          </div>
+          <h3>JavaScript</h3>
+          <p>Lightweight browser controllers, interactive workflows, and responsive client state.</p>
+        </article>
+
+        <article class="toolCard innoReveal" data-tool-cat="backend">
+          <div class="toolHead">
+            <span class="toolBadge">PG</span>
+            <span class="toolCat">Database</span>
+          </div>
+          <h3>PostgreSQL</h3>
+          <p>ACID-compliant transactional storage for ledgers, inventory, medical records, and reporting.</p>
+        </article>
+
+        <article class="toolCard innoReveal" data-tool-cat="frontend">
+          <div class="toolHead">
+            <span class="toolBadge">KT</span>
+            <span class="toolCat">Mobile</span>
+          </div>
+          <h3>Kotlin &amp; Android</h3>
+          <p>Native Android field apps with hardware scanner, receipt print, and offline sync support.</p>
+        </article>
+
+        <article class="toolCard innoReveal" data-tool-cat="cloud">
+          <div class="toolHead">
+            <span class="toolBadge">AWS</span>
+            <span class="toolCat">Cloud</span>
+          </div>
+          <h3>AWS</h3>
+          <p>Scalable compute, managed relational databases, S3 storage, and encrypted backups.</p>
+        </article>
+
+        <article class="toolCard innoReveal" data-tool-cat="cloud">
+          <div class="toolHead">
+            <span class="toolBadge">DK</span>
+            <span class="toolCat">DevOps</span>
+          </div>
+          <h3>Docker</h3>
+          <p>Reproducible containers across local development, staging QA, and zero-downtime releases.</p>
+        </article>
+
+        <article class="toolCard innoReveal" data-tool-cat="ai">
+          <div class="toolHead">
+            <span class="toolBadge">TF</span>
+            <span class="toolCat">AI &amp; ML</span>
+          </div>
+          <h3>TensorFlow</h3>
+          <p>Applied vision, classification, and demand forecasting models deployed in business workflows.</p>
+        </article>
+
+        <article class="toolCard innoReveal" data-tool-cat="ai">
+          <div class="toolHead">
+            <span class="toolBadge">PD</span>
+            <span class="toolCat">Data</span>
+          </div>
+          <h3>Pandas</h3>
+          <p>ETL transformation pipelines, automated ledger reconciliation, and operational reporting.</p>
+        </article>
+
+        <article class="toolCard innoReveal" data-tool-cat="ai">
+          <div class="toolHead">
+            <span class="toolBadge">NP</span>
+            <span class="toolCat">Data</span>
+          </div>
+          <h3>NumPy</h3>
+          <p>Fast numerical scoring, stock projection math, and tabular analytics processing.</p>
+        </article>
+
+        <article class="toolCard innoReveal" data-tool-cat="cloud">
+          <div class="toolHead">
+            <span class="toolBadge">CI</span>
+            <span class="toolCat">Observability</span>
+          </div>
+          <h3>Automated Testing &amp; CI</h3>
+          <p>Automated migration checks, API validation suites, and structured production logging.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       04. CTA BAND
+       ======================================================================= -->
+  <section class="ctaSection" aria-labelledby="innoCtaTitle">
+    <div class="innoWrap">
+      <div class="ctaBox innoReveal">
+        <div>
+          <h2 id="innoCtaTitle">Ready to build your next platform?</h2>
+          <p>Tell us about your industry requirements and goals, or explore opportunities to engineer these systems with our team.</p>
+        </div>
+        <div class="ctaActions">
+          <a class="btnPrimary" href="{% url 'main_admin:connect' %}">Start a Conversation &rarr;</a>
+          <a class="btnGhost" href="{% url 'main_admin:work_with_us' %}">Work With Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function () {
+  'use strict';
+
+  var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 1. Scroll Reveal */
+  var reveals = Array.prototype.slice.call(document.querySelectorAll('.innoPage .innoReveal'));
+  if (!prefersReduced && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('is-visible'); });
+  }
+
+  /* 2. Reusable Grid Filter Helper */
+  function initFilter(barId, gridId, btnAttr, cardAttr) {
+    var bar = document.getElementById(barId);
+    var grid = document.getElementById(gridId);
+    if (!bar || !grid) return;
+    var buttons = Array.prototype.slice.call(bar.querySelectorAll('[' + btnAttr + ']'));
+    var cards = Array.prototype.slice.call(grid.querySelectorAll('[' + cardAttr + ']'));
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var filter = btn.getAttribute(btnAttr);
+        buttons.forEach(function (b) {
+          var active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+        cards.forEach(function (card) {
+          var match = filter === 'all' || card.getAttribute(cardAttr) === filter;
+          card.classList.toggle('is-hidden', !match);
+          if (match) card.classList.add('is-visible');
+        });
+      });
+    });
+  }
+
+  initFilter('projFilters', 'projGrid', 'data-filter', 'data-category');
+  initFilter('toolFilters', 'toolsGrid', 'data-tool-filter', 'data-tool-cat');
+})();
+</script>
 {% endblock %}
