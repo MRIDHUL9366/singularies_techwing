@@ -1,0 +1,32 @@
+# Python / bytecode
+__pycache__/
+*.py[cod]
+*.pyo
+*$py.class
+
+# Virtual environments
+senv/
+venv/
+.venv/
+env/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# SQLite database & logs
+db.sqlite3
+db.sqlite3-journal
+*.log
+
+# Collected static files & runtime uploads
+staticfiles/
+media/
+private_uploads/
+
+# Editor / OS metadata
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
