@@ -1,7 +1,10 @@
 {% extends 'partials/subpage_base.html' %}
 {% load static %}
 
-{% block title %}Work With Us | Singularis Software Technologies{% endblock %}
+{% block title %}Careers &amp; Work With Us | Singularis Software Technologies{% endblock %}
+{% block meta_description %}Build your software engineering career at Singularis Software Technologies. Explore growth paths, collaborative culture, and apply online.{% endblock %}
+{% block og_title %}Careers &amp; Work With Us | Singularis Software Technologies{% endblock %}
+{% block og_description %}Build your software engineering career at Singularis Software Technologies. Explore growth paths, collaborative culture, and apply online.{% endblock %}
 
 {% block extra_css %}
   @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
@@ -171,65 +174,6 @@
   .wwuPage .culture-layout > *,
   .wwuPage .apply-grid > * {
     min-width: 0;
-  }
-
-  /* =========================================================================
-     PAGE LOADING OVERLAY
-     ========================================================================= */
-  .wwu-page-loader {
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    background: #FFFFFF;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 1.1rem;
-    transition: opacity 0.45s var(--ease-arch), transform 0.45s var(--ease-arch), visibility 0.45s;
-  }
-  .wwu-page-loader.is-done {
-    opacity: 0;
-    transform: translateY(-10px);
-    visibility: hidden;
-    pointer-events: none;
-  }
-  .wwu-loader-mark {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    font-family: var(--font-display);
-    font-size: 0.85rem;
-    font-weight: 800;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--navy-primary);
-  }
-  .wwu-loader-dot {
-    width: 10px;
-    height: 10px;
-    background: #1F5FE0;
-    animation: wwuPulse 0.9s ease-in-out infinite alternate;
-  }
-  .wwu-loader-track {
-    width: min(220px, 60vw);
-    height: 3px;
-    background: var(--line);
-    overflow: hidden;
-  }
-  .wwu-loader-bar {
-    width: 48%;
-    height: 100%;
-    background: linear-gradient(90deg, #0A2240, #1F5FE0, #22B8F0);
-    animation: wwuSweep 0.9s var(--ease-arch) infinite;
-  }
-  @keyframes wwuPulse {
-    from { transform: scale(0.85); opacity: 0.6; }
-    to { transform: scale(1.15); opacity: 1; }
-  }
-  @keyframes wwuSweep {
-    0% { transform: translateX(-110%); }
-    100% { transform: translateX(230%); }
   }
 
   .wwuPage .eyebrow-tag {
@@ -1157,7 +1101,6 @@
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .wwu-page-loader { display: none !important; }
     .js .wwuPage .wow-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
     .js .wwuPage .img-frame img { clip-path: none !important; }
     .wwuPage .img-frame img,
@@ -1179,13 +1122,6 @@
 
 {% block content %}
   <script>document.documentElement.classList.add('js');</script>
-  <div id="wwuPageLoader" class="wwu-page-loader" aria-hidden="true">
-    <div class="wwu-loader-mark">
-      <span class="wwu-loader-dot"></span>
-      <span>Singularis Careers</span>
-    </div>
-    <div class="wwu-loader-track"><div class="wwu-loader-bar"></div></div>
-  </div>
 
   <main class="wwuPage">
     <!-- =====================================================================
@@ -2274,23 +2210,8 @@
       }
 
       /* =======================================================================
-         5. PAGE LOADER & SCROLL EFFECTS: PROGRESS BAR, IMAGE WIPE, PARALLAX
+         5. SCROLL EFFECTS: IMAGE WIPE, PARALLAX
          ======================================================================= */
-      const pageLoader = document.getElementById('wwuPageLoader');
-      function dismissPageLoader() {
-        if (!pageLoader || pageLoader.classList.contains('is-done')) return;
-        pageLoader.classList.add('is-done');
-      }
-      if (pageLoader) {
-        if (prefersReducedMotion) {
-          dismissPageLoader();
-        } else {
-          window.addEventListener('load', () => {
-            window.setTimeout(dismissPageLoader, 240);
-          });
-          window.setTimeout(dismissPageLoader, 650);
-        }
-      }
 
       const imgFrames = Array.from(document.querySelectorAll('.wwuPage .img-frame'));
       const parallaxLayers = [

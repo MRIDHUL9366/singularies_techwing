@@ -17,7 +17,15 @@
       }
     } catch (e) {}
   </script>
-  <title>Singularis Software | Scroll story</title>
+  <title>Singularis Software Technologies | Custom Software, AI &amp; Enterprise Solutions</title>
+  <meta name="description" content="Singularis Software Technologies builds custom enterprise software, web and mobile apps, ERP/LMS platforms, and AI-powered digital solutions engineered since 2009.">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Singularis Software Technologies | Custom Software, AI &amp; Enterprise Solutions">
+  <meta property="og:description" content="Singularis Software Technologies builds custom enterprise software, web and mobile apps, ERP/LMS platforms, and AI-powered digital solutions engineered since 2009.">
+  <link rel="icon" type="image/png" href="{% static 'images/logo.png' %}">
+  <link rel="shortcut icon" type="image/png" href="{% static 'images/logo.png' %}">
+  <link rel="apple-touch-icon" href="{% static 'images/logo.png' %}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -118,8 +126,8 @@
       position: sticky;
       top: 0;
       z-index: 60;
-      background: #030612;
-      border-bottom: 1px solid rgba(148, 197, 255, 0.16);
+      background: #071635;
+      border-bottom: 1px solid rgba(96, 150, 255, 0.2);
       box-shadow: none;
       transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
     }
@@ -703,7 +711,7 @@
       position: relative;
       height: calc(2 * max(100vh - var(--nav), 540px));
       height: calc(2 * max(100svh - var(--nav), 540px));
-      background-color: #030614;
+      background-color: #071635;
     }
 
     /* Zero-lag 360° globe lock until user clicks Explore Singularis */
@@ -743,10 +751,10 @@
 
     #globe-app,
     #project-modal {
-      --navy-950: #030612;
-      --navy-900: #050D21;
-      --navy-850: #061126;
-      --navy-800: #0A1B3D;
+      --navy-950: #071635;
+      --navy-900: #0A1D42;
+      --navy-850: #0C2350;
+      --navy-800: #112C63;
       --blue-600: #2563EB;
       --cyan-500: #0EA5E9;
       --cyan-400: #38BDF8;
@@ -830,14 +838,14 @@
       pointer-events: none;
       padding: 6px 13px;
       border-radius: 999px;
-      background: linear-gradient(135deg, rgba(4, 10, 28, 0.96) 0%, rgba(12, 24, 58, 0.95) 100%);
-      border: 1px solid rgba(56, 189, 248, 0.58);
+      background: linear-gradient(135deg, rgba(7, 22, 53, 0.96) 0%, rgba(12, 35, 80, 0.95) 100%);
+      border: 1px solid rgba(91, 155, 255, 0.52);
       color: #F0F9FF;
       font-family: var(--font-mono);
       font-size: 11px;
       font-weight: 600;
       letter-spacing: 0.04em;
-      box-shadow: 0 8px 24px rgba(2, 6, 20, 0.82), 0 0 18px rgba(56, 189, 248, 0.28);
+      box-shadow: 0 8px 22px rgba(7, 22, 53, 0.55);
       opacity: 0;
       transform: translate3d(-999px, -999px, 0);
       transition: opacity 0.16s ease;
@@ -865,22 +873,22 @@
       padding: 11px 24px;
       min-height: 44px;
       border-radius: 999px;
-      background: linear-gradient(135deg, rgba(6, 14, 38, 0.96) 0%, rgba(23, 37, 84, 0.94) 100%);
-      border: 1px solid rgba(56, 189, 248, 0.52);
+      background: linear-gradient(135deg, rgba(7, 22, 53, 0.96) 0%, rgba(17, 44, 99, 0.95) 100%);
+      border: 1px solid rgba(91, 155, 255, 0.52);
       color: #F8FAFC;
       font-family: var(--font-display);
       font-size: 13px;
       font-weight: 700;
       letter-spacing: 0.03em;
       cursor: pointer;
-      box-shadow: 0 12px 32px rgba(2, 6, 20, 0.82), 0 0 22px rgba(56, 189, 248, 0.26);
+      box-shadow: 0 10px 26px rgba(7, 22, 53, 0.55);
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     #globe-app .explore-scroll-btn:hover {
       transform: translateY(2px);
       border-color: var(--cyan-400);
-      box-shadow: 0 14px 36px rgba(2, 6, 20, 0.9), 0 0 32px rgba(56, 189, 248, 0.42);
+      box-shadow: 0 12px 28px rgba(7, 22, 53, 0.72);
     }
 
     #globe-app .explore-chevron {
@@ -1076,12 +1084,26 @@
     }
 
     @media (max-width: 767px) {
-      .story,
+      .story {
+        min-height: 0;
+        height: calc(2 * (100vh - var(--nav)));
+        height: calc(2 * (100dvh - var(--nav)));
+      }
       html.globe-locked .story {
         min-height: 0;
+        height: calc(100vh - var(--nav));
         height: calc(100dvh - var(--nav));
       }
       .pin {
+        height: calc(100vh - var(--nav));
+        height: calc(100dvh - var(--nav));
+        min-height: 0;
+      }
+      #about.facts {
+        margin-top: calc(-1 * (100vh - var(--nav)));
+        margin-top: calc(-1 * (100dvh - var(--nav)));
+      }
+      #about .hPin {
         height: calc(100vh - var(--nav));
         height: calc(100dvh - var(--nav));
         min-height: 0;
@@ -5732,6 +5754,7 @@
 </head>
 
 <body>
+  {% include 'partials/page_loader.html' %}
 
   <!-- ==========================================================================
      1. NAVIGATION HEADER
@@ -5760,6 +5783,7 @@
      ========================================================================== -->
   <main>
     <section class="story" id="story" aria-label="Singularis interactive 3D Earth-View Globe">
+      <h1 class="sr">Singularis Software Technologies — Custom Software, AI &amp; Enterprise Digital Engineering</h1>
       <div class="pin" id="pin">
         <div id="globe-app">
           <div class="canvas-stage" id="canvas-stage">
@@ -7545,7 +7569,13 @@
         const link = e.target.closest('a[href^="#"]');
         if (!link) return;
         const href = link.getAttribute('href') || '';
-        if (href === '#' || href === '#story' || href === '#globe-app') return;
+        if (href === '#' || href === '#story' || href === '#globe-app') {
+          if (!document.documentElement.classList.contains('globe-locked')) {
+            e.preventDefault();
+            unlockAndNavigate('#');
+          }
+          return;
+        }
         const target = document.querySelector(href);
         if (!target) return;
         e.preventDefault();
@@ -7689,8 +7719,8 @@
         const vec3 CAM_O    = vec3(0.0, 3.2, 5.2);
         const vec3 CAM_T    = vec3(0.0, -2.1, -0.8);
 
-        const vec3 BG_NAVY    = vec3(0.0118, 0.0235, 0.0706);
-        const vec3 DOME_NAVY  = vec3(0.0196, 0.0510, 0.1294);
+        const vec3 BG_NAVY    = vec3(0.0275, 0.0863, 0.2078);
+        const vec3 DOME_NAVY  = vec3(0.0471, 0.1333, 0.3059);
         const vec3 GRID_LINE  = vec3(0.4706, 0.6863, 1.0000);
         const vec3 LASER_CYAN = vec3(0.2196, 0.7412, 0.9725);
 

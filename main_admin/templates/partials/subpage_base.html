@@ -11,7 +11,15 @@
       }
     } catch (e) {}
   </script>
-  <title>{% block title %}Singularis Software Technologies{% endblock %}</title>
+  <title>{% block title %}Singularis Software Technologies | Custom Software &amp; Digital Engineering{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}Singularis Software Technologies delivers custom enterprise software, web and mobile applications, ERP/LMS platforms, and AI engineering since 2009.{% endblock %}">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{% block og_title %}Singularis Software Technologies | Custom Software &amp; Digital Engineering{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}Singularis Software Technologies delivers custom enterprise software, web and mobile applications, ERP/LMS platforms, and AI engineering since 2009.{% endblock %}">
+  <link rel="icon" type="image/png" href="{% static 'images/logo.png' %}">
+  <link rel="shortcut icon" type="image/png" href="{% static 'images/logo.png' %}">
+  <link rel="apple-touch-icon" href="{% static 'images/logo.png' %}">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -254,6 +262,7 @@
   </style>
 </head>
 <body>
+  {% include 'partials/page_loader.html' %}
   {% include 'partials/site_nav.html' %}
 
   {% block content %}{% endblock %}

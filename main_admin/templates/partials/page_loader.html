@@ -1,0 +1,190 @@
+<style>
+  .loader {
+    --bg: #0a1a3a;
+    --on: #8fb3ff;
+    --off: rgba(143, 179, 255, 0.14);
+    --text: #eaf1ff;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 22px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Avenir Next", "Segoe UI", Arial, sans-serif;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.24s ease, visibility 0.24s ease;
+  }
+  .loader.is-active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+  .loader.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .loader .glyph {
+    --c: clamp(14px, 4.6vmin, 28px);
+    display: grid;
+    gap: calc(var(--c) * 0.2);
+    grid-template: repeat(7, var(--c)) / repeat(5, var(--c));
+  }
+  .loader .cell {
+    background: var(--off);
+    border-radius: 2px;
+  }
+  .loader .cell.on {
+    background: var(--on);
+    animation: loaderPop 0.3s ease-out;
+  }
+  .loader .name {
+    margin: 0;
+    font-size: clamp(20px, 5vw, 28px);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--text);
+  }
+  .loader .pct {
+    margin: -10px 0 0;
+    font-size: 14px;
+    opacity: 0.7;
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+  }
+  @keyframes loaderPop {
+    0% { transform: scale(0.3); }
+    65% { transform: scale(1.18); }
+    100% { transform: scale(1); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .loader .cell.on { animation: none; }
+    .loader { transition: none; }
+  }
+</style>
+
+<div class="loader" id="loader" role="status" aria-label="Loading">
+  <div class="glyph" id="glyph" aria-hidden="true"></div>
+  <p class="name">Singularis</p>
+  <p class="pct" id="pct">0%</p>
+</div>
+
+<script>
+(function () {
+  var loader = document.getElementById('loader');
+  var glyph = document.getElementById('glyph');
+  var pct = document.getElementById('pct');
+  var root = document.documentElement;
+  if (!loader || !glyph || !pct) return;
+
+  var SHOW_DELAY_MS = 250; // Only display loader when page load genuinely takes noticeable time
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var loaded = document.readyState === 'complete';
+  var shown = false;
+  var finished = false;
+  var path = [[0,4],[0,3],[0,2],[0,1],[1,0],[2,0],[3,1],[3,2],[3,3],[4,4],[5,4],[6,3],[6,2],[6,1],[6,0]];
+  var order = {};
+  var cells = [];
+  var lit = -1;
+  var value = 0;
+  var activeStart = 0;
+  var showTimer = 0;
+  var safetyTimer = 0;
+
+  function removeLoaderNow() {
+    if (finished) return;
+    finished = true;
+    if (showTimer) { clearTimeout(showTimer); showTimer = 0; }
+    if (safetyTimer) { clearTimeout(safetyTimer); safetyTimer = 0; }
+    root.style.removeProperty('overflow');
+    if (loader && loader.parentNode) loader.parentNode.removeChild(loader);
+  }
+
+  function finish() {
+    if (finished) return;
+    if (!shown) {
+      removeLoaderNow();
+      return;
+    }
+    finished = true;
+    if (showTimer) { clearTimeout(showTimer); showTimer = 0; }
+    if (safetyTimer) { clearTimeout(safetyTimer); safetyTimer = 0; }
+    loader.classList.remove('is-active');
+    loader.classList.add('hide');
+    root.style.removeProperty('overflow');
+    window.setTimeout(function () {
+      if (loader && loader.parentNode) loader.parentNode.removeChild(loader);
+    }, 280);
+  }
+
+  if (loaded || reduce) {
+    removeLoaderNow();
+    return;
+  }
+
+  function buildGlyph() {
+    if (cells.length) return;
+    path.forEach(function (p, n) { order[p[0] * 5 + p[1]] = n; });
+    for (var i = 0; i < 35; i++) {
+      var c = document.createElement('div');
+      c.className = 'cell';
+      glyph.appendChild(c);
+      cells.push(c);
+    }
+  }
+
+  function paint(n) {
+    if (n === lit) return;
+    lit = n;
+    for (var j = 0; j < 35; j++) {
+      if (order[j] === undefined) continue;
+      cells[j].classList.toggle('on', order[j] < n);
+    }
+  }
+
+  function tick(now) {
+    if (finished || !shown) return;
+    var t = Math.min(1, (now - activeStart) / 1600);
+    var target = loaded ? 1 : 0.9 * (t * t * (3 - 2 * t));
+    var speed = loaded ? 0.45 : 0.16;
+    value += (target - value) * speed;
+    if (loaded && value > 0.99) value = 1;
+    paint(Math.floor(value * 15 + 0.0001));
+    pct.textContent = Math.round(value * 100) + '%';
+    if (value < 1) {
+      requestAnimationFrame(tick);
+    } else {
+      window.setTimeout(finish, 40);
+    }
+  }
+
+  function activateLoader() {
+    if (finished || loaded || shown) return;
+    shown = true;
+    buildGlyph();
+    root.style.overflow = 'hidden';
+    loader.classList.add('is-active');
+    activeStart = performance.now();
+    requestAnimationFrame(tick);
+  }
+
+  function onLoadReady() {
+    loaded = true;
+    if (!shown) {
+      removeLoaderNow();
+    }
+  }
+
+  showTimer = window.setTimeout(activateLoader, SHOW_DELAY_MS);
+  safetyTimer = window.setTimeout(onLoadReady, 4500);
+  window.addEventListener('load', onLoadReady, { once: true });
+  window.addEventListener('pageshow', function (e) {
+    if (e.persisted) onLoadReady();
+  });
+})();
+</script>
