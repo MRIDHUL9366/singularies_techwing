@@ -17,14 +17,15 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="{% block og_title %}Singularis Software Technologies | Custom Software &amp; Digital Engineering{% endblock %}">
   <meta property="og:description" content="{% block og_description %}Singularis Software Technologies delivers custom enterprise software, web and mobile applications, ERP/LMS platforms, and AI engineering since 2009.{% endblock %}">
-  <link rel="icon" type="image/png" href="{% static 'images/logo.png' %}">
-  <link rel="shortcut icon" type="image/png" href="{% static 'images/logo.png' %}">
-  <link rel="apple-touch-icon" href="{% static 'images/logo.png' %}">
+  <link rel="icon" type="image/webp" href="{% static 'images/logo.webp' %}">
+  <link rel="shortcut icon" href="{% static 'images/logo.webp' %}">
+  <link rel="apple-touch-icon" href="{% static 'images/logo.webp' %}">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Sans:wght@400;500;700&family=Inter:wght@400;500;600;700;800&display=swap"
     rel="stylesheet" />
+  {% block extra_head %}{% endblock %}
   <style>
     :root {
       --void: #071635;
@@ -42,6 +43,7 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    picture { display: contents; }
     html { scrollbar-gutter: stable; scroll-behavior: smooth; }
     body {
       font-family: var(--body);

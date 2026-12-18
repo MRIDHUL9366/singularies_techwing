@@ -6,6 +6,12 @@
 {% block og_title %}Careers &amp; Work With Us | Singularis Software Technologies{% endblock %}
 {% block og_description %}Build your software engineering career at Singularis Software Technologies. Explore growth paths, collaborative culture, and apply online.{% endblock %}
 
+{% block extra_head %}
+  <link rel="dns-prefetch" href="https://images.unsplash.com" />
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1100&q=85" />
+{% endblock %}
+
 {% block extra_css %}
   @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
@@ -1172,9 +1178,9 @@
 
             <div class="hero-slider-frame" role="region" aria-roledescription="carousel" aria-label="Singularis engineering and collaboration showcase">
               <div class="hero-slide is-active" data-slide-index="0">
-                <img width="1100" height="850" decoding="async"
+                <img width="1100" height="850" decoding="async" fetchpriority="high"
                   src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1100&q=85"
-                  onerror="this.onerror=null;this.src='{% static 'images/culture_team.jpg' %}';"
+                  onerror="this.onerror=null;this.src='{% static 'images/culture_team.webp' %}';"
                   alt="Singularis software engineers collaborating on modern architecture"
                 />
                 <div class="hero-slide-caption">
@@ -1186,7 +1192,7 @@
               <div class="hero-slide" data-slide-index="1" aria-hidden="true">
                 <img width="1100" height="850" decoding="async"
                   src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1100&q=85"
-                  onerror="this.onerror=null;this.src='{% static 'images/culture_workspace.jpg' %}';"
+                  onerror="this.onerror=null;this.src='{% static 'images/culture_workspace.webp' %}';"
                   alt="Developers pairing on real-world software solutions"
                 />
                 <div class="hero-slide-caption">
@@ -1198,7 +1204,7 @@
               <div class="hero-slide" data-slide-index="2" aria-hidden="true">
                 <img width="1100" height="850" decoding="async"
                   src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1100&q=85"
-                  onerror="this.onerror=null;this.src='{% static 'images/company_hero.jpg' %}';"
+                  onerror="this.onerror=null;this.src='{% static 'images/company_hero.webp' %}';"
                   alt="Singularis team planning session and knowledge sharing"
                 />
                 <div class="hero-slide-caption">
@@ -1276,7 +1282,7 @@
             <div class="growth-photo-tall img-frame wow-reveal" data-animate="fadeInUp" data-delay="0.1s">
               <img width="800" height="600" decoding="async"
                 src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=85"
-                onerror="this.onerror=null;this.src='{% static 'images/company_engineering.jpg' %}';"
+                onerror="this.onerror=null;this.src='{% static 'images/company_engineering.webp' %}';"
                 alt="Software engineer building scalable enterprise applications"
                 loading="lazy"
               />
@@ -1292,7 +1298,7 @@
               <div class="growth-photo-top img-frame">
                 <img width="800" height="600" decoding="async"
                   src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=85"
-                  onerror="this.onerror=null;this.src='{% static 'images/culture_team.jpg' %}';"
+                  onerror="this.onerror=null;this.src='{% static 'images/culture_team.webp' %}';"
                   alt="Engineering teammates collaborating on code and product architecture"
                   loading="lazy"
                 />
@@ -1425,7 +1431,7 @@
               <div class="culture-tile-photo img-frame">
                 <img width="800" height="600" decoding="async"
                   src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=800&q=85"
-                  onerror="this.onerror=null;this.src='{% static 'images/culture_team.jpg' %}';"
+                  onerror="this.onerror=null;this.src='{% static 'images/culture_team.webp' %}';"
                   alt="Singularis colleagues collaborating around a shared table"
                   loading="lazy"
                 />
@@ -1446,7 +1452,7 @@
               <div class="culture-tile-photo img-frame">
                 <img width="800" height="600" decoding="async"
                   src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=800&q=85"
-                  onerror="this.onerror=null;this.src='{% static 'images/culture_workspace.jpg' %}';"
+                  onerror="this.onerror=null;this.src='{% static 'images/culture_workspace.webp' %}';"
                   alt="Engineers having an open technical discussion"
                   loading="lazy"
                 />
@@ -1470,7 +1476,7 @@
               <div class="culture-tile-photo img-frame">
                 <img width="800" height="600" decoding="async"
                   src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=800&q=85"
-                  onerror="this.onerror=null;this.src='{% static 'images/company_approach.jpg' %}';"
+                  onerror="this.onerror=null;this.src='{% static 'images/company_approach.webp' %}';"
                   alt="Supportive teammates mentoring and solving challenges together"
                   loading="lazy"
                 />
@@ -1492,7 +1498,7 @@
               <div class="culture-tile-photo img-frame">
                 <img width="800" height="600" decoding="async"
                   src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=85"
-                  onerror="this.onerror=null;this.src='{% static 'images/company_delivery.jpg' %}';"
+                  onerror="this.onerror=null;this.src='{% static 'images/company_delivery.webp' %}';"
                   alt="Bright, modern workspace supporting healthy work-life balance"
                   loading="lazy"
                 />

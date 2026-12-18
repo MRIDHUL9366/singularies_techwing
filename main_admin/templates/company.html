@@ -6,6 +6,10 @@
 {% block og_title %}About Singularis Software Technologies | Vision, Leadership &amp; Engineering Company{% endblock %}
 {% block og_description %}Learn about Singularis Software Technologies — our vision, mission, engineering team, leadership, and custom enterprise software built since 2009.{% endblock %}
 
+{% block extra_head %}
+  <link rel="preload" as="image" type="image/webp" href="{% static 'images/company_hero.webp' %}" />
+{% endblock %}
+
 {% block extra_css %}
   :root {
     --cmp-bg: #FFFFFF;
@@ -796,7 +800,7 @@
       <div class="ph wide" id="heroImg" role="img" aria-label="Modern Singularis software engineering studio">
         <div class="in">
           <svg class="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#cmp-land"/></svg>
-          <img src="{% static 'images/company_hero.jpg' %}" alt="Contemporary Singularis software engineering studio">
+          <img src="{% static 'images/company_hero.webp' %}" alt="Contemporary Singularis software engineering studio" width="1376" height="768" decoding="async" fetchpriority="high">
         </div>
       </div>
     </div>
@@ -807,7 +811,7 @@
       <div class="ph reveal-img" role="img" aria-label="Engineers writing and reviewing code in the studio">
         <div class="in">
           <svg class="art" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#cmp-code"/></svg>
-          <img src="{% static 'images/culture_workspace.jpg' %}" alt="Engineers pair programming on a monitor" loading="lazy">
+          <img src="{% static 'images/culture_workspace.webp' %}" alt="Engineers pair programming on a monitor" width="1376" height="768" decoding="async">
         </div>
       </div>
       <div class="txt">
@@ -834,7 +838,7 @@
   <section class="fx" aria-labelledby="fxh">
     <div class="bg">
       <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#cmp-hero"/></svg>
-      <img src="{% static 'images/company_approach.jpg' %}" alt="Modern software engineering office at twilight">
+      <img src="{% static 'images/company_approach.webp' %}" alt="Modern software engineering office at twilight" width="1376" height="768" decoding="async">
     </div>
     <div class="ov"></div>
     <div class="wrap">
@@ -874,17 +878,17 @@
 
       <div class="team">
         <div class="ph rv" style="--d:0.0s" role="img" aria-label="Team discussing ideas around a table">
-          <img src="{% static 'images/culture_team.jpg' %}" alt="Team discussing ideas around a table" loading="lazy">
+          <img src="{% static 'images/culture_team.webp' %}" alt="Team discussing ideas around a table" width="1264" height="848" decoding="async">
           <span class="cap">Collaboration</span>
         </div>
         <div class="ph rv" style="--d:0.15s" role="img" aria-label="Software code on a developer monitor">
           <svg class="art" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#cmp-code"/></svg>
-          <img src="{% static 'images/company_engineering.jpg' %}" alt="Software engineer working with dark-mode code on a matte monitor" loading="lazy">
+          <img src="{% static 'images/company_engineering.webp' %}" alt="Software engineer working with dark-mode code on a matte monitor" width="896" height="1200" decoding="async">
           <span class="cap">Engineering</span>
         </div>
         <div class="ph rv" style="--d:0.3s" role="img" aria-label="Devices showing a finished web application">
           <svg class="art" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#cmp-m3"/></svg>
-          <img src="{% static 'images/company_delivery.jpg' %}" alt="Laptop and tablet displaying finished enterprise analytics dashboards" loading="lazy">
+          <img src="{% static 'images/company_delivery.webp' %}" alt="Laptop and tablet displaying finished enterprise analytics dashboards" width="1200" height="896" decoding="async">
           <span class="cap">Delivery</span>
         </div>
       </div>

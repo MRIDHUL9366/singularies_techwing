@@ -2,1132 +2,923 @@
 {% load static %}
 
 {% block title %}Engineering Innovation &amp; Industry Software Solutions | Singularis Software Technologies{% endblock %}
-{% block meta_description %}Explore Singularis Software Technologies industry solutions across healthcare, retail, fintech, and manufacturing with modern full-stack, cloud, and AI architectures.{% endblock %}
-{% block og_title %}Engineering Innovation &amp; Industry Software Solutions | Singularis Software Technologies{% endblock %}
-{% block og_description %}Explore Singularis Software Technologies industry solutions across healthcare, retail, fintech, and manufacturing with modern full-stack, cloud, and AI architectures.{% endblock %}
+{% block meta_description %}Singularis explores emerging technologies and engineers intelligent, scalable solutions across healthcare, banking, retail and electronics.{% endblock %}
+{% block og_title %}Innovation | Singularis Software Technologies{% endblock %}
+{% block og_description %}Singularis explores emerging technologies and engineers intelligent, scalable solutions across healthcare, banking, retail and electronics.{% endblock %}
+
+{% block extra_head %}
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+{% endblock %}
 
 {% block extra_css %}
-  :root {
-    --inno-void: #071635;
-    --inno-navy: #0A2240;
-    --inno-surface: #081430;
-    --inno-surface-2: #0D234A;
-    --inno-line: rgba(140, 180, 255, 0.16);
-    --inno-line-2: rgba(140, 180, 255, 0.3);
-    --inno-blue: #5B9BFF;
-    --inno-cyan: #22B8F0;
-    --inno-ink: #EAF1FF;
-    --inno-muted: #CBD5E1;
-    --inno-soft: #94A3B8;
-    --inno-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  body {
+    background: #071426;
   }
 
-  .innoPage {
+  body::before {
+    display: none;
+  }
+
+  .nv {
+    --bg: #071426;
+    --bg2: #0B1930;
+    --cy: #00D4FF;
+    --bl: #438BFF;
+    --ink: #EAF4FF;
+    --mut: #9FB3CC;
+    --ln: rgba(0, 212, 255, .16);
+    --ln2: rgba(0, 212, 255, .34);
+    --glass: rgba(11, 25, 48, .66);
+    --panel: rgba(4, 12, 24, .82);
+    --ease: cubic-bezier(.2, .7, .2, 1);
+    --display: 'Plus Jakarta Sans', 'Space Grotesk', 'Inter', system-ui, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --body: 'Inter', system-ui, -apple-system, sans-serif;
+    --ok: #34D399;
+    --warn: #FBBF24;
     position: relative;
     z-index: 1;
-    color: var(--inno-ink);
+    background: var(--bg);
+    color: var(--ink);
     font-family: var(--body);
     overflow-x: clip;
   }
-
-  .innoPage .innoWrap {
-    max-width: 1280px;
-    margin-inline: auto;
-    padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+  .nv *, .nv *::before, .nv *::after { box-sizing: border-box; }
+  .nv h1, .nv h2, .nv h3 { font-family: var(--display); color: #fff; margin: 0; letter-spacing: -.03em; overflow-wrap: break-word; }
+  .nv p, .nv ul { margin: 0; padding: 0; }
+  .nv ul { list-style: none; }
+  .nv a:focus-visible, .nv button:focus-visible { outline: 2px solid var(--cy); outline-offset: 3px; }
+  .nv .w { width: 100%; max-width: 1280px; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2.5rem); container-type: inline-size; }
+  .nv .hg > *, .nv .head > *, .nv .tg > *, .nv .ind > *, .nv .fut .in2 { min-width: 0; }
+  .nv .sec { position: relative; padding: clamp(3.25rem, 8vw, 6.25rem) 0; border-bottom: 1px solid var(--ln); }
+  .nv .sec.alt { background: linear-gradient(180deg, var(--bg2), var(--bg)); }
+  .nv .eb { display: flex; align-items: center; gap: .6rem; font: 700 .82rem var(--display); color: var(--cy); margin-bottom: 1rem; letter-spacing: .08em; text-transform: uppercase; }
+  .nv .eb::before { content: ""; width: 28px; height: 1px; background: var(--cy); flex: none; }
+  .nv .h2 { font-size: clamp(1.85rem, 6cqi, 3.6rem); line-height: 1.06; max-width: 18ch; }
+  .nv .lead { color: var(--mut); line-height: 1.7; max-width: 56ch; font-size: clamp(.95rem, 1.4vw, 1.05rem); }
+  .nv .grad { background: linear-gradient(100deg, var(--cy), var(--bl)); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+  .nv .head { display: grid; gap: 1rem; margin-bottom: clamp(2rem, 5cqi, 3.5rem); }
+  @container (min-width: 860px) {
+    .nv .head { grid-template-columns: 1.1fr .9fr; align-items: end; gap: 3rem; }
   }
 
-  .innoPage h1,
-  .innoPage h2,
-  .innoPage h3 {
-    font-family: var(--display);
-    letter-spacing: -0.025em;
-    color: #FFFFFF;
+  /* ---------- Keyframes ---------- */
+  @keyframes dash { to { stroke-dashoffset: -24; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  @keyframes pulse { 0%, 100% { opacity: .55; transform: scale(1); } 50% { opacity: 1; transform: scale(1.06); } }
+  @keyframes blink { 50% { opacity: 0; } }
+  @keyframes ecgMove { to { stroke-dashoffset: -260; } }
+  @keyframes mq { to { transform: translateX(-50%); } }
+  @keyframes scanLine { 0% { transform: translateY(-100%); opacity: 0; } 20% { opacity: .7; } 80% { opacity: .7; } 100% { transform: translateY(280%); opacity: 0; } }
+
+  .nv svg .ln { fill: none; stroke: var(--cy); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; opacity: .78; transition: opacity .3s; }
+  .nv svg .nd { fill: var(--bg); stroke: var(--cy); stroke-width: 1.5; }
+  .nv svg .sf { fill: rgba(0, 212, 255, .08); stroke: rgba(0, 212, 255, .35); stroke-width: 1; }
+  .nv svg .bl { stroke: var(--bl); }
+
+  /* Pause offscreen infinite GPU animations to keep live mobile scroll smooth */
+  .nv .is-offscreen .fl,
+  .nv .is-offscreen .nd,
+  .nv .is-offscreen .mqt,
+  .nv .is-offscreen.scan::after,
+  .nv .is-offscreen .ecg-anim,
+  .nv .is-offscreen .dotg,
+  .nv .is-offscreen.rings circle {
+    animation-play-state: paused !important;
   }
 
-  .innoPage .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    font-family: var(--display);
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--inno-blue);
-    margin-bottom: 0.9rem;
-  }
-  .innoPage .eyebrow::before {
-    content: "";
-    width: 24px;
-    height: 2px;
-    background: linear-gradient(90deg, var(--inno-blue), var(--inno-cyan));
-  }
+  /* ---------- Buttons ---------- */
+  .nv .btn, .nv .btn2 { display: inline-flex; align-items: center; justify-content: center; padding: .92rem 1.7rem; border-radius: 999px; font: 700 .94rem var(--display); text-decoration: none; transition: transform .25s var(--ease), box-shadow .25s, border-color .25s; }
+  .nv .btn { background: linear-gradient(120deg, var(--bl), var(--cy)); color: #04101F; box-shadow: 0 10px 30px rgba(0, 212, 255, .25); }
+  .nv .btn:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(0, 212, 255, .42); }
+  .nv .btn2 { background: var(--glass); border: 1px solid var(--ln2); color: var(--ink); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .nv .btn2:hover { border-color: var(--cy); transform: translateY(-2px); }
+  .nv .acts { display: flex; flex-wrap: wrap; gap: .8rem; }
 
-  .innoPage .secHead {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 1.25rem 2rem;
-    margin-bottom: clamp(2rem, 4vw, 3rem);
-  }
-  .innoPage .secTitle {
-    font-size: clamp(1.85rem, 3.6vw, 2.9rem);
-    line-height: 1.1;
-  }
-  .innoPage .secTitle span {
-    background: linear-gradient(95deg, #5B9BFF 0%, #22B8F0 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    -webkit-text-fill-color: transparent;
-  }
-  .innoPage .secLead {
-    max-width: 48ch;
-    font-size: 1rem;
-    color: var(--inno-muted);
-    line-height: 1.65;
-  }
+  /* ---------- Staggered Scroll Reveals ---------- */
+  .nv.js .rv { opacity: 0; transform: translateY(26px); transition: opacity .75s var(--ease), transform .75s var(--ease); transition-delay: var(--d, 0s); }
+  .nv.js .rv.in { opacity: 1; transform: none; }
 
-  /* =========================================================================
-     HERO SECTION
-     ========================================================================= */
-  .innoPage .innoHero {
-    padding: clamp(3rem, 7vw, 5.5rem) 0 clamp(2.75rem, 5vw, 4.5rem);
-    border-bottom: 1px solid var(--inno-line);
-    background:
-      radial-gradient(ellipse 55% 65% at 88% 20%, rgba(31, 95, 224, 0.22), transparent 72%),
-      radial-gradient(ellipse 45% 55% at 10% 80%, rgba(34, 184, 240, 0.12), transparent 72%);
-  }
-  .innoPage .heroGrid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
-    gap: clamp(2rem, 4.5vw, 4rem);
-    align-items: center;
-  }
-  .innoPage .heroTitle {
-    font-size: clamp(2.35rem, 4.8vw, 4.35rem);
-    line-height: 1.04;
-    margin-bottom: 1.35rem;
-  }
-  .innoPage .heroTitle span {
-    background: linear-gradient(100deg, #5B9BFF 10%, #A9CBFF 48%, #22B8F0 90%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    -webkit-text-fill-color: transparent;
-  }
-  .innoPage .heroLead {
-    max-width: 54ch;
-    font-size: clamp(1rem, 1.25vw, 1.12rem);
-    color: var(--inno-muted);
-    line-height: 1.68;
-    margin-bottom: 2rem;
-  }
-  .innoPage .heroBtns {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.9rem;
-    align-items: center;
-  }
-  .innoPage .btnPrimary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.55rem;
-    padding: 0.9rem 1.65rem;
-    border-radius: 999px;
-    background: var(--grad);
-    color: #FFFFFF;
-    font-family: var(--display);
-    font-size: 0.94rem;
-    font-weight: 700;
-    box-shadow: 0 10px 26px rgba(31, 95, 224, 0.36);
-    transition: transform 0.25s var(--inno-ease), box-shadow 0.25s, background 0.25s;
-  }
-  .innoPage .btnPrimary:hover {
-    background: var(--grad-hv);
-    transform: translateY(-2px);
-    box-shadow: 0 14px 32px rgba(46, 139, 255, 0.5);
-  }
-  .innoPage .btnGhost {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    padding: 0.88rem 1.5rem;
-    border-radius: 999px;
-    background: rgba(8, 20, 48, 0.85);
-    border: 1px solid var(--inno-line-2);
-    color: var(--inno-ink);
-    font-family: var(--display);
-    font-size: 0.92rem;
-    font-weight: 600;
-    transition: border-color 0.25s, color 0.25s, transform 0.25s var(--inno-ease);
-  }
-  .innoPage .btnGhost:hover {
-    border-color: var(--inno-blue);
-    color: #FFFFFF;
-    transform: translateY(-2px);
-  }
-
-  /* Hero Architecture Card */
-  .innoPage .archPanel {
-    background: linear-gradient(160deg, rgba(10, 34, 64, 0.95), rgba(8, 20, 48, 0.92));
-    border: 1px solid var(--inno-line-2);
-    border-radius: 22px;
-    padding: clamp(1.35rem, 2.8vw, 2rem);
-    box-shadow: 0 26px 56px -28px rgba(0, 0, 0, 0.65);
-  }
-  .innoPage .archTop {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding-bottom: 1rem;
-    margin-bottom: 1.15rem;
-    border-bottom: 1px solid var(--inno-line);
-  }
-  .innoPage .archTop span {
-    font-family: var(--display);
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--inno-cyan);
-  }
-  .innoPage .archStatus {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    font-size: 0.8rem;
-    color: var(--inno-muted);
-  }
-  .innoPage .archStatus i {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #34D399;
-    box-shadow: 0 0 10px rgba(52, 211, 153, 0.6);
-  }
-  .innoPage .archPillars {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.85rem;
-  }
-  .innoPage .archTile {
-    background: rgba(7, 22, 53, 0.78);
-    border: 1px solid var(--inno-line);
-    border-radius: 14px;
-    padding: 1rem;
-    transition: border-color 0.25s, transform 0.25s var(--inno-ease);
-  }
-  .innoPage .archTile:hover {
-    border-color: var(--inno-blue);
-    transform: translateY(-2px);
-  }
-  .innoPage .archTile small {
-    display: block;
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--inno-blue);
-    margin-bottom: 0.3rem;
-  }
-  .innoPage .archTile h3 {
-    font-size: 0.98rem;
-    margin-bottom: 0.25rem;
-  }
-  .innoPage .archTile p {
-    font-size: 0.82rem;
-    color: var(--inno-soft);
-    line-height: 1.48;
-  }
-  .innoPage .archStats {
-    margin-top: 1.15rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--inno-line);
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0.75rem;
-  }
-  .innoPage .archStats strong {
-    display: block;
-    font-family: var(--display);
-    font-size: 1.25rem;
-    color: #FFFFFF;
-  }
-  .innoPage .archStats span {
-    font-size: 0.78rem;
-    color: var(--inno-soft);
-  }
-
-  /* =========================================================================
-     SECTION 01 – INDUSTRIES WE WORK IN
-     ========================================================================= */
-  .innoPage .innoSection {
-    padding: clamp(3.25rem, 6.5vw, 5.25rem) 0;
-    border-bottom: 1px solid var(--inno-line);
-  }
-  .innoPage .innoSection--deep {
-    background: linear-gradient(180deg, rgba(10, 34, 64, 0.48) 0%, rgba(7, 22, 53, 0.92) 100%);
-  }
-  .innoPage .indGrid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1.25rem;
-  }
-  .innoPage .indCard {
-    background: linear-gradient(165deg, #0A2240 0%, #081430 100%);
-    border: 1px solid var(--inno-line);
-    border-radius: 20px;
-    padding: 1.5rem;
-    display: flex;
-    flex-direction: column;
-    transition: transform 0.3s var(--inno-ease), border-color 0.3s, box-shadow 0.3s;
-  }
-  .innoPage .indCard:hover {
-    transform: translateY(-5px);
-    border-color: var(--inno-blue);
-    box-shadow: 0 22px 44px -26px rgba(31, 95, 224, 0.65);
-  }
-  .innoPage .indTop {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 1.2rem;
-  }
-  .innoPage .indIcon {
-    width: 46px;
-    height: 46px;
-    border-radius: 12px;
-    background: rgba(31, 95, 224, 0.16);
-    border: 1px solid rgba(91, 155, 255, 0.32);
-    color: var(--inno-cyan);
-    display: grid;
-    place-items: center;
-    transition: background 0.25s, color 0.25s, border-color 0.25s;
-  }
-  .innoPage .indCard:hover .indIcon {
-    background: var(--grad);
-    border-color: transparent;
-    color: #FFFFFF;
-  }
-  .innoPage .indIcon svg {
-    width: 22px;
-    height: 22px;
-  }
-  .innoPage .indNum {
-    font-family: var(--display);
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: var(--inno-blue);
-    letter-spacing: 0.08em;
-  }
-  .innoPage .indCard h3 {
-    font-size: 1.25rem;
-    margin-bottom: 0.55rem;
-  }
-  .innoPage .indCard > p {
-    font-size: 0.92rem;
-    color: var(--inno-muted);
-    line-height: 1.58;
-    margin-bottom: 1rem;
-  }
-  .innoPage .indList {
-    list-style: none;
-    display: grid;
-    gap: 0.45rem;
-    margin-bottom: 1.25rem;
-    font-size: 0.86rem;
-    color: var(--inno-soft);
-  }
-  .innoPage .indList li {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-  .innoPage .indList li::before {
-    content: "";
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: var(--inno-cyan);
-    flex-shrink: 0;
-  }
-  .innoPage .tagRow {
-    margin-top: auto;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-  }
-  .innoPage .miniTag {
-    padding: 0.28rem 0.65rem;
-    border-radius: 999px;
-    background: rgba(7, 22, 53, 0.85);
-    border: 1px solid var(--inno-line);
-    color: var(--inno-ink);
-    font-size: 0.74rem;
-    font-weight: 600;
-  }
-
-  /* =========================================================================
-     SECTION 02 – PROJECTS WE ENGINEER
-     ========================================================================= */
-  .innoPage .filterBar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.55rem;
-    margin-bottom: 2rem;
-  }
-  .innoPage .filterBtn {
-    padding: 0.58rem 1.15rem;
-    border-radius: 999px;
-    background: rgba(8, 20, 48, 0.85);
-    border: 1px solid var(--inno-line-2);
-    color: var(--inno-muted);
-    font-family: var(--display);
-    font-size: 0.86rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.2s;
-  }
-  .innoPage .filterBtn:hover {
-    border-color: var(--inno-blue);
-    color: #FFFFFF;
-    transform: translateY(-1px);
-  }
-  .innoPage .filterBtn.is-active {
-    background: var(--grad);
-    border-color: transparent;
-    color: #FFFFFF;
-    box-shadow: 0 8px 20px -8px rgba(31, 95, 224, 0.65);
-  }
-
-  .innoPage .projGrid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.35rem;
-  }
-  .innoPage .projCard {
-    background: var(--inno-surface);
-    border: 1px solid var(--inno-line);
-    border-radius: 20px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    transition: transform 0.3s var(--inno-ease), border-color 0.3s, box-shadow 0.3s;
-  }
-  .innoPage .projCard.is-hidden { display: none; }
-  .innoPage .projCard:hover {
-    transform: translateY(-5px);
-    border-color: var(--inno-blue);
-    box-shadow: 0 24px 48px -26px rgba(31, 95, 224, 0.62);
-  }
-  .innoPage .projVisual {
+  /* ---------- Hero with scroll parallax ---------- */
+  .nv .hero {
     position: relative;
-    aspect-ratio: 16 / 9.5;
+    padding: clamp(2.5rem, 7vw, 5.75rem) 0 clamp(3rem, 7vw, 5.25rem);
+    border-bottom: 1px solid var(--ln);
     overflow: hidden;
-    background: linear-gradient(145deg, #0A2240 0%, #133763 100%);
-    border-bottom: 1px solid var(--inno-line);
+    background:
+      radial-gradient(ellipse 52% 62% at 78% 40%, rgba(0, 212, 255, .19), transparent 70%),
+      radial-gradient(ellipse 42% 52% at 5% 90%, rgba(67, 139, 255, .17), transparent 70%);
   }
-  .innoPage .projVisual img {
+  .nv .hero::before {
+    content: "";
+    position: absolute;
+    inset: -40px 0 0;
+    background-image: linear-gradient(var(--ln) 1px, transparent 1px), linear-gradient(90deg, var(--ln) 1px, transparent 1px);
+    background-size: 64px 64px;
+    opacity: .35;
+    transform: translateY(calc(var(--hy, 0) * 32px));
+    -webkit-mask-image: radial-gradient(ellipse at 70% 40%, #000, transparent 72%);
+    mask-image: radial-gradient(ellipse at 70% 40%, #000, transparent 72%);
+    pointer-events: none;
+  }
+  .nv .hg { position: relative; display: grid; gap: 2.25rem; align-items: center; }
+  .nv .hero h1 { font-size: clamp(2.05rem, 9.2cqi, 6.1rem); line-height: .98; margin-bottom: 1.3rem; animation: rise .9s var(--ease) both; }
+  .nv .sub { font: 500 clamp(1.02rem, 2.6cqi, 1.4rem) var(--display); color: #CFE3FF; line-height: 1.4; max-width: 30ch; margin-bottom: 1.05rem; animation: rise .9s .12s var(--ease) both; }
+  .nv .hero .lead { margin-bottom: 1.9rem; animation: rise .9s .22s var(--ease) both; }
+  .nv .hero .acts { animation: rise .9s .32s var(--ease) both; }
+  .nv .stage {
+    position: relative;
+    width: min(100%, 460px);
+    margin-inline: auto;
+    aspect-ratio: 1 / 1.02;
+    animation: rise 1.1s .3s var(--ease) both;
+    transform: translateY(calc(var(--hy, 0) * -28px));
+    will-change: transform;
+  }
+  @container (min-width: 900px) {
+    .nv .hg { grid-template-columns: 1.15fr .85fr; }
+    .nv .stage { margin-inline: auto 0; }
+  }
+  .nv .stage svg {
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    opacity: 0.72;
-    transition: transform 0.6s var(--inno-ease), opacity 0.3s;
+    overflow: visible;
+    transform: translate3d(calc(var(--px, 0) * 14px), calc(var(--py, 0) * 10px), 0);
+    transition: transform .25s ease-out;
   }
-  .innoPage .projCard:hover .projVisual img {
-    transform: scale(1.05);
-    opacity: 0.88;
+  .nv .stage .p3 {
+    transform: translate3d(calc(var(--px, 0) * -10px), calc(var(--py, 0) * -8px), 0);
+    transition: transform .25s ease-out;
   }
-  .innoPage .projVisual::after {
+  .nv .stage .fl { stroke-dasharray: 4 8; animation: dash 1.6s linear infinite; }
+  .nv .stage .nd { animation: pulse 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .nv .chipf {
+    position: absolute;
+    padding: .42rem .85rem;
+    border-radius: 999px;
+    background: var(--glass);
+    border: 1px solid var(--ln2);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    font: 600 .74rem var(--display);
+    color: var(--cy);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .28);
+  }
+  @container (max-width: 520px) { .nv .chipf { display: none; } }
+  .nv .mq { border-bottom: 1px solid var(--ln); background: var(--bg2); overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .nv .mqt { display: flex; width: max-content; animation: mq 38s linear infinite; will-change: transform; }
+  .nv .mq:hover .mqt { animation-play-state: paused; }
+  .nv .mq ul { display: flex; gap: 2.2rem; padding: 1.1rem 1.1rem; }
+  .nv .mq li { display: flex; align-items: center; gap: .6rem; font: 600 .92rem var(--display); color: #BFD6F5; white-space: nowrap; }
+  .nv .mq li i { width: 30px; height: 34px; display: grid; place-items: center; font: 700 .72rem var(--display); font-style: normal; color: var(--cy); background: rgba(0, 212, 255, .1); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+  .nv .mq li i svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ---------- Horizontal Kinetic Scroll-Parallax Statement Band ---------- */
+  .nv .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .nv .kinetic {
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--ln);
+    padding: clamp(2.8rem, 7vw, 5.2rem) 0;
+    background:
+      radial-gradient(ellipse 65% 75% at 50% 50%, rgba(0, 212, 255, .13), transparent 72%),
+      linear-gradient(180deg, var(--bg), var(--bg2), var(--bg));
+  }
+  .nv .kinetic::before {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(7, 22, 53, 0.15) 0%, rgba(8, 20, 48, 0.88) 100%);
+    background-image: linear-gradient(var(--ln) 1px, transparent 1px), linear-gradient(90deg, var(--ln) 1px, transparent 1px);
+    background-size: 72px 72px;
+    opacity: .22;
+    pointer-events: none;
   }
-  .innoPage .projSector {
-    position: absolute;
-    left: 1rem;
-    bottom: 0.9rem;
-    z-index: 2;
-    padding: 0.3rem 0.72rem;
-    border-radius: 999px;
-    background: rgba(10, 34, 64, 0.9);
-    border: 1px solid rgba(91, 155, 255, 0.45);
-    color: var(--inno-cyan);
-    font-family: var(--display);
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-  .innoPage .projBody {
-    padding: 1.4rem;
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-  }
-  .innoPage .projBody h3 {
-    font-size: 1.22rem;
-    line-height: 1.22;
-    margin-bottom: 0.55rem;
-  }
-  .innoPage .projBody p {
-    font-size: 0.92rem;
-    color: var(--inno-muted);
-    line-height: 1.6;
-    margin-bottom: 1rem;
-  }
-  .innoPage .projOutcome {
-    margin-top: auto;
-    padding-top: 0.85rem;
-    margin-bottom: 0.9rem;
-    border-top: 1px solid var(--inno-line);
-    font-size: 0.82rem;
-    color: #A9CBFF;
-    font-weight: 600;
-  }
-
-  /* =========================================================================
-     SECTION 03 – TOOLS & TECHNOLOGIES WE USE
-     ========================================================================= */
-  .innoPage .toolsGrid {
+  .nv .kin-wrap {
+    position: relative;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1.1rem;
+    gap: clamp(.65rem, 1.8vw, 1.3rem);
   }
-  .innoPage .toolCard {
-    background: linear-gradient(160deg, rgba(10, 34, 64, 0.88), rgba(8, 20, 48, 0.95));
-    border: 1px solid var(--inno-line);
-    border-radius: 16px;
-    padding: 1.25rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    transition: transform 0.25s var(--inno-ease), border-color 0.25s, box-shadow 0.25s;
-  }
-  .innoPage .toolCard.is-hidden { display: none; }
-  .innoPage .toolCard:hover {
-    transform: translateY(-4px);
-    border-color: var(--inno-cyan);
-    box-shadow: 0 18px 36px -22px rgba(34, 184, 240, 0.45);
-  }
-  .innoPage .toolHead {
+  .nv .kin-row {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
+    gap: clamp(1rem, 3vw, 2.6rem);
+    white-space: nowrap;
+    will-change: transform;
+    transform: translate3d(calc(var(--kp, 0) * var(--kdir, 1) * 6%), 0, 0);
   }
-  .innoPage .toolBadge {
-    width: 42px;
-    height: 42px;
-    border-radius: 10px;
-    background: rgba(31, 95, 224, 0.16);
-    border: 1px solid rgba(91, 155, 255, 0.3);
-    display: grid;
-    place-items: center;
-    font-family: var(--display);
-    font-size: 0.82rem;
-    font-weight: 800;
-    color: var(--inno-cyan);
-    letter-spacing: 0.04em;
-  }
-  .innoPage .toolCat {
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
+  .nv .kin-row span {
+    font: 800 clamp(2.1rem, 6.8vw, 5.4rem)/.96 var(--display);
+    letter-spacing: -.035em;
     text-transform: uppercase;
-    color: var(--inno-blue);
+    color: #fff;
   }
-  .innoPage .toolCard h3 {
-    font-size: 1.12rem;
+  .nv .kin-row .out {
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(0, 212, 255, .55);
   }
-  .innoPage .toolCard p {
-    font-size: 0.86rem;
-    color: var(--inno-muted);
-    line-height: 1.52;
+  .nv .kin-row .cy {
+    background: linear-gradient(100deg, var(--cy), var(--bl));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
   }
-
-  /* =========================================================================
-     SECTION 04 – CTA BAND
-     ========================================================================= */
-  .innoPage .ctaSection {
-    padding: clamp(3rem, 6vw, 4.5rem) 0;
+  .nv .kin-row i {
+    width: clamp(10px, 1.5vw, 18px);
+    height: clamp(10px, 1.5vw, 18px);
+    border-radius: 50%;
+    border: 2px solid var(--cy);
+    background: rgba(0, 212, 255, .18);
+    flex: none;
   }
-  .innoPage .ctaBox {
-    background: linear-gradient(125deg, #0A2240 0%, #103266 60%, #081430 100%);
-    border: 1px solid var(--inno-line-2);
-    border-radius: 24px;
-    padding: clamp(2rem, 4.5vw, 3.5rem);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 1.75rem;
-    box-shadow: 0 28px 56px -28px rgba(0, 0, 0, 0.65);
-  }
-  .innoPage .ctaBox h2 {
-    font-size: clamp(1.75rem, 3.4vw, 2.55rem);
-    margin-bottom: 0.55rem;
-  }
-  .innoPage .ctaBox p {
-    max-width: 48ch;
-    color: var(--inno-muted);
-    font-size: 1rem;
-  }
-  .innoPage .ctaActions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.85rem;
-  }
-
-  /* Reveal Animation */
-  .innoPage .innoReveal {
-    opacity: 0;
-    transform: translateY(18px);
-    transition: opacity 0.65s var(--inno-ease), transform 0.65s var(--inno-ease);
-  }
-  .innoPage .innoReveal.is-visible {
-    opacity: 1;
-    transform: none;
-  }
-
-  @media (max-width: 1120px) {
-    .innoPage .indGrid,
-    .innoPage .toolsGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .innoPage .projGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-  @media (max-width: 900px) {
-    .innoPage .heroGrid { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 640px) {
-    .innoPage .indGrid,
-    .innoPage .projGrid,
-    .innoPage .toolsGrid,
-    .innoPage .archPillars { grid-template-columns: 1fr; }
-    .innoPage .archStats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 620px) {
+    .nv .kin-row { transform: translate3d(calc(var(--kp, 0) * var(--kdir, 1) * 4%), 0, 0); }
   }
   @media (prefers-reduced-motion: reduce) {
-    .innoPage .innoReveal { opacity: 1; transform: none; transition: none; }
-    .innoPage *, .innoPage *::before, .innoPage *::after { transition-duration: 0.01ms !important; }
+    .nv .kin-row { transform: none; }
+  }
+
+  /* ---------- Technologies: asymmetric bento tiles ---------- */
+  .nv .tg { display: grid; gap: 1.15rem; }
+  .nv .tile {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    gap: .95rem;
+    align-content: start;
+    padding: clamp(1.1rem, 3vw, 1.45rem);
+    background: var(--glass);
+    border: 1px solid var(--ln);
+    border-radius: 20px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: inset 0 1px 0 rgba(0, 212, 255, .28), 0 14px 34px rgba(0, 0, 0, .28);
+    transition: transform .35s var(--ease), border-color .35s, box-shadow .35s;
+  }
+  .nv .tile::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgba(0, 212, 255, .16), transparent 60%); }
+  .nv .tile:hover { transform: translateY(-4px); border-color: var(--cy); box-shadow: inset 0 1px 0 rgba(0, 212, 255, .55), 0 20px 46px rgba(0, 0, 0, .38); }
+  .nv .tile:hover::after { opacity: 1; }
+  .nv .tile h3 { font-size: clamp(1.18rem, 3cqi, 1.32rem); line-height: 1.18; }
+  .nv .tile p { color: var(--mut); font-size: .93rem; line-height: 1.62; max-width: 52ch; }
+  .nv .tags { display: flex; flex-wrap: wrap; gap: .42rem; margin-top: .25rem; }
+  .nv .tags span { padding: .24rem .68rem; border-radius: 999px; border: 1px solid var(--ln); font-size: .74rem; font-weight: 600; color: #BFD6F5; background: rgba(7, 20, 38, .45); }
+  .nv .tile.big { background: linear-gradient(150deg, rgba(0, 212, 255, .1), var(--glass) 60%); }
+  .nv .tile::before { content: "+"; position: absolute; right: .9rem; top: .6rem; font: 400 1rem var(--display); color: var(--ln2); }
+
+  @container (min-width: 600px) { .nv .tg { grid-template-columns: repeat(2, 1fr); } }
+  @container (min-width: 960px) {
+    .nv .tg { grid-template-columns: repeat(12, 1fr); }
+    .nv .t1 { grid-column: span 7; }
+    .nv .t2 { grid-column: span 5; }
+    .nv .t3, .nv .t4, .nv .t5 { grid-column: span 4; }
+    .nv .t6 { grid-column: span 12; grid-template-columns: 360px 1fr; align-items: center; gap: 2rem; }
+  }
+
+  /* ---------- Realistic UI Dashboard Panels (Shared) ---------- */
+  .nv .mock {
+    width: 100%;
+    padding: .9rem 1rem;
+    border-radius: 14px;
+    background: var(--panel);
+    border: 1px solid var(--ln);
+    font: 500 .73rem/1.45 var(--mono);
+    color: #BFD6F5;
+    position: relative;
+    overflow: hidden;
+    box-shadow: inset 0 1px 0 rgba(143, 227, 255, .08);
+  }
+  .nv .mock.scan::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    height: 45%;
+    background: linear-gradient(180deg, transparent, rgba(0, 212, 255, .12), transparent);
+    border-bottom: 1px solid rgba(0, 212, 255, .45);
+    animation: scanLine 3.6s ease-in-out infinite;
+    pointer-events: none;
+  }
+  .nv .mock .top { display: flex; align-items: center; gap: .34rem; margin-bottom: .65rem; padding-bottom: .45rem; border-bottom: 1px solid rgba(0, 212, 255, .12); color: var(--mut); font-size: .7rem; min-width: 0; }
+  .nv .mock .top i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, .2); flex: none; }
+  .nv .mock .top i:nth-child(1) { background: rgba(248, 113, 113, .65); }
+  .nv .mock .top i:nth-child(2) { background: rgba(251, 191, 36, .65); }
+  .nv .mock .top i:nth-child(3) { background: rgba(52, 211, 153, .65); }
+  .nv .mock .top span { margin-left: auto; color: #9FB3CC; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .nv .mock .row { display: flex; align-items: center; gap: .45rem .55rem; margin: .42rem 0; min-width: 0; }
+  .nv .mock .row b { margin-left: auto; color: var(--cy); font-weight: 600; white-space: nowrap; }
+  .nv .dotg { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 8px var(--ok); animation: pulse 2s ease-in-out infinite; flex: none; }
+  .nv .dotc { width: 7px; height: 7px; border-radius: 50%; background: var(--cy); box-shadow: 0 0 8px var(--cy); flex: none; }
+  .nv .dotw { width: 7px; height: 7px; border-radius: 50%; background: var(--warn); box-shadow: 0 0 8px var(--warn); flex: none; }
+  .nv .pill { display: inline-flex; align-items: center; gap: .32rem; padding: .16rem .5rem; border-radius: 999px; font-size: .66rem; font-weight: 600; border: 1px solid var(--ln); color: #BFD6F5; background: rgba(11, 25, 48, .75); }
+  .nv .pill.ok { color: var(--ok); border-color: rgba(52, 211, 153, .42); background: rgba(52, 211, 153, .08); }
+  .nv .pill.cy { color: var(--cy); border-color: rgba(0, 212, 255, .42); background: rgba(0, 212, 255, .08); }
+  .nv .bar { flex: 1; min-width: 44px; height: 5px; border-radius: 9px; background: rgba(0, 212, 255, .12); overflow: hidden; }
+  .nv .bar > i { display: block; height: 100%; width: var(--w); border-radius: 9px; background: linear-gradient(90deg, var(--bl), var(--cy)); }
+  .nv.js .bar > i { width: 0; transition: width 1.6s var(--ease) .25s; }
+  .nv.js .rv.in .bar > i { width: var(--w); }
+  .nv .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin: .55rem 0 .7rem; }
+  .nv .kpi { padding: .48rem .58rem; border-radius: 9px; background: rgba(11, 25, 48, .65); border: 1px solid rgba(0, 212, 255, .12); min-width: 0; }
+  .nv .kpi small { display: block; font-size: .62rem; color: var(--mut); }
+  .nv .kpi strong { display: block; font: 700 .88rem var(--display); color: #fff; margin-top: .12rem; }
+  .nv .flow { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .5rem; }
+  .nv .flow span { padding: .22rem .55rem; border-radius: 6px; border: 1px solid var(--ln); color: var(--mut); font-size: .68rem; }
+  .nv .flow .ok { color: var(--ok); border-color: rgba(52, 211, 153, .42); background: rgba(52, 211, 153, .08); }
+  .nv .flow .run { color: var(--cy); border-color: var(--cy); animation: pulse 1.4s ease-in-out infinite; }
+  .nv .mock svg { width: 100%; height: auto; display: block; }
+  .nv .gauge { stroke-dashoffset: calc(100 - var(--g)); transition: stroke-dashoffset 1.8s var(--ease) .3s; }
+  .nv.js .rv:not(.in) .gauge { stroke-dashoffset: 100; }
+  .nv .code > div { display: flex; gap: .3rem; margin: .4rem 0; }
+  .nv .code .ind1 { padding-left: 1rem; }
+  .nv .code i[style] { display: block; height: 6px; border-radius: 3px; background: rgba(159, 179, 204, .4); }
+  .nv .code .caret { display: block; width: 6px; height: 10px; background: var(--cy); margin-top: -2px; animation: blink 1s steps(1) infinite; }
+
+  /* ---------- Timeline ---------- */
+  .nv .steps { --p: 0; position: relative; display: grid; gap: 2.2rem; padding-left: 2.4rem; }
+  .nv .line, .nv .fill { position: absolute; left: .55rem; top: .5rem; bottom: .5rem; width: 2px; background: var(--ln2); }
+  .nv .fill { background: linear-gradient(180deg, var(--bl), var(--cy)); box-shadow: 0 0 14px var(--cy); transform-origin: top; transform: scaleY(var(--p)); }
+  .nv .step { position: relative; }
+  .nv .dot { position: absolute; left: calc(-1.85rem - 6px); top: .3rem; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 2px solid var(--ln2); transition: all .5s var(--ease); }
+  .nv .step.on .dot { background: var(--cy); border-color: var(--cy); box-shadow: 0 0 0 5px rgba(0, 212, 255, .15), 0 0 18px var(--cy); }
+  .nv .num { font: 700 .9rem var(--display); color: var(--cy); margin-bottom: .4rem; }
+  .nv .step h3 { font-size: 1.5rem; margin-bottom: .5rem; }
+  .nv .step p { color: var(--mut); line-height: 1.6; font-size: .95rem; max-width: 32ch; }
+  .nv .step:not(.on) h3, .nv .step:not(.on) p { opacity: .55; }
+  .nv .step h3, .nv .step p { transition: opacity .5s; }
+  @container (min-width: 820px) {
+    .nv .steps { grid-template-columns: repeat(4, 1fr); gap: 2rem; padding: 2.8rem 0 0; }
+    .nv .line, .nv .fill { left: 0; right: 0; top: .6rem; bottom: auto; width: auto; height: 2px; }
+    .nv .fill { transform-origin: left; transform: scaleX(var(--p)); }
+    .nv .dot { left: 0; top: -2.2rem; }
+  }
+
+  /* ---------- Industries ---------- */
+  .nv .ind { display: grid; gap: 1.8rem; padding: clamp(1.8rem, 4.5vw, 3rem) 0; border-top: 1px solid var(--ln); align-items: center; }
+  .nv .ind:first-of-type { border-top: 0; }
+  .nv .vis {
+    border-radius: 20px;
+    border: 1px solid var(--ln2);
+    background: linear-gradient(155deg, rgba(0, 212, 255, .1), var(--glass));
+    padding: clamp(.85rem, 2vw, 1.2rem);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: inset 0 1px 0 rgba(0, 212, 255, .32), 0 20px 50px rgba(0, 0, 0, .32);
+    transition: transform .35s var(--ease), border-color .35s, box-shadow .35s;
+  }
+  .nv .ind:hover .vis { transform: translateY(-4px); border-color: var(--cy); box-shadow: inset 0 1px 0 rgba(0, 212, 255, .55), 0 24px 56px rgba(0, 0, 0, .4); }
+  .nv .ind h3 { font-size: clamp(1.45rem, 4.2cqi, 2.25rem); margin-bottom: .75rem; }
+  .nv .ind p { color: var(--mut); line-height: 1.7; max-width: 46ch; margin-bottom: 1rem; }
+  .nv .ecg-anim { stroke-dasharray: 260; animation: ecgMove 3.2s linear infinite; }
+  .nv .journey { display: flex; flex-wrap: wrap; align-items: center; gap: .32rem; margin: .55rem 0 .7rem; font-size: .66rem; }
+  .nv .journey span { padding: .2rem .5rem; border-radius: 6px; border: 1px solid rgba(0, 212, 255, .28); background: rgba(11, 25, 48, .8); color: #EAF4FF; font-weight: 600; }
+  .nv .journey span.act { border-color: var(--cy); color: var(--cy); background: rgba(0, 212, 255, .12); }
+  .nv .journey b { color: var(--mut); font-weight: 400; }
+  .nv .pins { display: grid; grid-template-columns: repeat(4, 1fr); gap: .4rem; margin-top: .55rem; }
+  .nv .pin { padding: .35rem .4rem; border-radius: 7px; border: 1px solid rgba(0, 212, 255, .2); background: rgba(11, 25, 48, .7); text-align: center; font-size: .64rem; color: #BFD6F5; }
+  .nv .pin strong { display: block; color: var(--ok); font-size: .68rem; }
+  .nv .pin.warn strong { color: var(--warn); }
+  @container (min-width: 760px) {
+    .nv .ind { grid-template-columns: 1.06fr .94fr; gap: 3.2rem; }
+    .nv .ind:nth-of-type(even) .vis { order: 2; }
+  }
+
+  /* ---------- Future ---------- */
+  .nv .fut { text-align: center; overflow: hidden; background: radial-gradient(ellipse 60% 70% at 50% 50%, rgba(0, 212, 255, .15), transparent 70%); }
+  .nv .rings { position: absolute; left: 50%; top: 50%; width: min(120%, 900px); transform: translate(-50%, -50%); opacity: .6; pointer-events: none; }
+  .nv .rings circle { fill: none; stroke: var(--ln2); transform-origin: center; animation: pulse 6s ease-in-out infinite; }
+  .nv .rings circle:nth-child(2) { animation-delay: 1.5s; }
+  .nv .rings circle:nth-child(3) { animation-delay: 3s; }
+  .nv .fut .in2 { position: relative; display: grid; justify-items: center; gap: 1.5rem; }
+  .nv .fut h2 { font-size: clamp(2.1rem, 10cqi, 6.4rem); line-height: .98; max-width: 12ch; }
+  .nv .fut .lead { margin-inline: auto; }
+  .nv .fut .eb::before { display: none; }
+
+  /* ---------- Dot-matrix pattern ---------- */
+  .nv .sec.alt::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(0, 212, 255, .28) 1px, transparent 1.3px); background-size: 24px 24px; opacity: .32; -webkit-mask-image: radial-gradient(ellipse 70% 60% at 85% 10%, #000, transparent 75%); mask-image: radial-gradient(ellipse 70% 60% at 85% 10%, #000, transparent 75%); pointer-events: none; }
+  .nv .sec .w { position: relative; z-index: 1; }
+
+  /* ---------- Responsive & mobile GPU safeguards ---------- */
+  .nv img, .nv svg { max-width: 100%; height: auto; }
+  @media (max-width: 768px) {
+    .nv .tile,
+    .nv .vis {
+      background: rgba(11, 25, 48, .88);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+    .nv .btn2,
+    .nv .chipf {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+  }
+  @media (max-width: 480px) {
+    .nv .kpis { grid-template-columns: repeat(2, 1fr); }
+    .nv .pins { grid-template-columns: repeat(2, 1fr); }
+    .nv .acts .btn, .nv .acts .btn2 { width: 100%; }
+  }
+  @media (max-width: 400px) {
+    .nv .mock { padding: .75rem .8rem; font-size: .69rem; }
+    .nv .mock .row { flex-wrap: wrap; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nv *, .nv *::before, .nv *::after { animation: none !important; transition-duration: .01ms !important; }
+    .nv .mqt { animation: none; flex-wrap: wrap; width: auto; }
+    .nv.js .rv { opacity: 1; transform: none; }
   }
 {% endblock %}
 
 {% block content %}
-<div class="innoPage">
-  <!-- =======================================================================
-       HERO
-       ======================================================================= -->
-  <section class="innoHero" aria-labelledby="innoHeroTitle">
-    <div class="innoWrap heroGrid">
-      <div>
-        <span class="eyebrow">Innovation &amp; Engineering</span>
-        <h1 id="innoHeroTitle" class="heroTitle">
-          Modern stacks, <span>engineered for real industries.</span>
-        </h1>
-        <p class="heroLead">
-          From multi-branch retail platforms and clinical hospital suites to banking ledgers and manufacturing traceability, Singularis pairs deep domain understanding with dependable software architecture.
-        </p>
-        <div class="heroBtns">
-          <a class="btnPrimary" href="#projects">Explore Projects &rarr;</a>
-          <a class="btnGhost" href="#industries">Industries &amp; Tools</a>
+  <div class="nv" id="nv">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hT">
+      <div class="w">
+        <div class="hg">
+          <div>
+            <span class="eb">Singularis Innovation</span>
+            <h1 id="hT">Driving Innovation <span class="grad">Across Industries</span></h1>
+            <p class="sub">Exploring emerging technologies. Engineering intelligent solutions. Shaping the digital future.</p>
+            <p class="lead">At Singularis, innovation is driven by continuous exploration, technical excellence and a commitment to solving real-world challenges through advanced technologies.</p>
+            <div class="acts">
+              <a class="btn" href="#tech">Explore technologies</a>
+              <a class="btn2" href="#industries">See industries</a>
+            </div>
+          </div>
+          <div class="stage" id="stage" aria-hidden="true">
+            <svg viewBox="0 0 400 410">
+              <defs>
+                <linearGradient id="pl" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#00D4FF" stop-opacity=".3"/>
+                  <stop offset="1" stop-color="#438BFF" stop-opacity=".06"/>
+                </linearGradient>
+              </defs>
+              <g>
+                <polygon points="200,220 350,295 200,370 50,295" fill="url(#pl)" stroke="#438BFF" stroke-opacity=".6"/>
+                <polygon points="200,130 350,205 200,280 50,205" fill="url(#pl)" stroke="#00D4FF" stroke-opacity=".6"/>
+                <polygon points="200,40 350,115 200,190 50,115" fill="url(#pl)" stroke="#00D4FF"/>
+                <polygon points="200,70 290,115 200,160 110,115" fill="none" stroke="#00D4FF" stroke-opacity=".4"/>
+                <path class="ln fl" d="M110 115V295M290 115V295M200 160V340"/>
+              </g>
+              <g class="p3">
+                <path class="ln" d="M110 115L200 70L290 115L200 160Z"/>
+                <circle class="nd" cx="200" cy="115" r="7"/><circle class="nd" cx="110" cy="115" r="5"/><circle class="nd" cx="290" cy="115" r="5"/>
+                <circle class="nd" cx="200" cy="205" r="6"/><circle class="nd" cx="110" cy="205" r="4"/><circle class="nd" cx="290" cy="205" r="4"/>
+                <circle class="nd" cx="200" cy="295" r="6"/><circle class="nd" cx="290" cy="295" r="4"/><circle class="nd" cx="110" cy="295" r="4"/>
+              </g>
+            </svg>
+            <span class="chipf" style="left:0;top:18%">AI &amp; ML</span>
+            <span class="chipf" style="right:0;top:42%">Cloud</span>
+            <span class="chipf" style="left:6%;bottom:12%">IoT</span>
+          </div>
         </div>
       </div>
+    </section>
 
-      <aside class="archPanel" aria-label="Engineering pillars overview">
-        <div class="archTop">
-          <span>Architecture Focus</span>
-          <div class="archStatus"><i aria-hidden="true"></i>Production Ready</div>
-        </div>
-        <div class="archPillars">
-          <div class="archTile">
-            <small>01 / Cloud</small>
-            <h3>Resilient Backends</h3>
-            <p>Modular Python/Django services designed for high concurrency and uptime.</p>
-          </div>
-          <div class="archTile">
-            <small>02 / Intelligence</small>
-            <h3>Applied AI Workflows</h3>
-            <p>Practical document automation and forecasting integrated into daily operations.</p>
-          </div>
-          <div class="archTile">
-            <small>03 / Interfaces</small>
-            <h3>Web &amp; Mobile Apps</h3>
-            <p>Fast React portals and offline-capable Android/Flutter field apps.</p>
-          </div>
-          <div class="archTile">
-            <small>04 / Trust</small>
-            <h3>Security First</h3>
-            <p>Role-based permissions, audit trails, and encrypted pipelines by default.</p>
-          </div>
-        </div>
-        <div class="archStats">
-          <div><strong>4+</strong><span>Core Industries</span></div>
-          <div><strong>12+</strong><span>Core Tools</span></div>
-          <div><strong>2009</strong><span>Building Since</span></div>
-        </div>
-      </aside>
+    <!-- TOOLS MARQUEE -->
+    <div class="mq" aria-label="Platforms and tools we engineer with">
+      <div class="mqt">
+        <ul>
+          <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></i>Python</li>
+          <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5ZM3 13l9 5 9-5"/></svg></i>Django</li>
+          <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1.7"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg></i>React</li>
+          <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></i>Kotlin</li>
+          <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></i>PostgreSQL</li>
+          <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></i>TensorFlow</li>
+          <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"/></svg></i>AWS</li>
+          <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5ZM3 7l9 5 9-5M12 12v10"/></svg></i>Docker</li>
+          <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></svg></i>Pandas</li>
+          <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H5v16h3M16 4h3v16h-3M10 9h.01M14 9h.01M10 15h.01M14 15h.01"/></svg></i>NumPy</li>
+        </ul>
+        <ul aria-hidden="true">
+          <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></i>Python</li>
+          <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5ZM3 13l9 5 9-5"/></svg></i>Django</li>
+          <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1.7"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg></i>React</li>
+          <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></i>Kotlin</li>
+          <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></i>PostgreSQL</li>
+          <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></i>TensorFlow</li>
+          <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"/></svg></i>AWS</li>
+          <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5ZM3 7l9 5 9-5M12 12v10"/></svg></i>Docker</li>
+          <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></svg></i>Pandas</li>
+          <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H5v16h3M16 4h3v16h-3M10 9h.01M14 9h.01M10 15h.01M14 15h.01"/></svg></i>NumPy</li>
+        </ul>
+      </div>
     </div>
-  </section>
 
-  <!-- =======================================================================
-       01. INDUSTRIES WE WORK IN
-       ======================================================================= -->
-  <section id="industries" class="innoSection innoSection--deep" aria-labelledby="industriesHeading">
-    <div class="innoWrap">
-      <div class="secHead innoReveal">
-        <div>
-          <span class="eyebrow">Industries We Serve</span>
-          <h2 id="industriesHeading" class="secTitle">Four core industries. <span>One connected approach.</span></h2>
+    <!-- Horizontal Kinetic Scroll-Parallax Statement Band -->
+    <section class="kinetic" id="kinetic" aria-labelledby="stT">
+      <h2 id="stT" class="sr">Driving innovation across industries. Engineering intelligent solutions. Shaping the digital future.</h2>
+      <div class="kin-wrap" aria-hidden="true">
+        <div class="kin-row" style="--kdir:-1">
+          <span>Driving Innovation</span><i></i><span class="out">Driving Innovation</span><i></i><span class="cy">Driving Innovation</span><i></i>
         </div>
-        <p class="secLead">Purpose-built enterprise software tailored for sectors where reliability, regulatory compliance, and real-time operational visibility matter most.</p>
+        <div class="kin-row" style="--kdir:1">
+          <span class="out">Across Industries</span><i></i><span class="cy">Across Industries</span><i></i><span>Across Industries</span><i></i>
+        </div>
+        <div class="kin-row" style="--kdir:-1">
+          <span class="cy">Engineering Future</span><i></i><span>Engineering Future</span><i></i><span class="out">Engineering Future</span><i></i>
+        </div>
       </div>
+    </section>
 
-      <div class="indGrid">
-        <article class="indCard innoReveal">
-          <div class="indTop">
-            <div class="indIcon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
-                <path d="M3 6h18" />
-                <path d="M16 10a4 4 0 0 1-8 0" />
+    <!-- TECHNOLOGIES -->
+    <section id="tech" class="sec alt" aria-labelledby="tT">
+      <div class="w">
+        <div class="head rv">
+          <div>
+            <span class="eb">Technology exploration</span>
+            <h2 id="tT" class="h2">Technologies <span class="grad">Transforming Tomorrow</span></h2>
+          </div>
+          <p class="lead">We explore emerging technologies and engineering capabilities to develop intelligent, scalable and future-ready digital solutions.</p>
+        </div>
+
+        <div class="tg">
+          <!-- t1: AI & Machine Learning (Realistic Live Model Inference Console) -->
+          <article class="tile big t1 rv">
+            <div class="mock scan">
+              <div class="top"><i></i><i></i><i></i><span>tf-serving :: inference-pipeline</span></div>
+              <div class="kpis">
+                <div class="kpi"><small>Document OCR</small><strong>99.2%</strong></div>
+                <div class="kpi"><small>Anomaly Score</small><strong>0.018</strong></div>
+                <div class="kpi"><small>Forecast Drift</small><strong>&plusmn;1.4%</strong></div>
+              </div>
+              <svg viewBox="0 0 320 76" aria-hidden="true">
+                <path d="M8 20H312M8 42H312M8 64H312" stroke="rgba(0,212,255,.1)" />
+                <path d="M8 62C42 56,64 38,98 44C132 50,158 22,196 28C234 34,268 12,312 10V72H8Z" fill="rgba(0,212,255,.14)" />
+                <path class="ln" d="M8 62C42 56,64 38,98 44C132 50,158 22,196 28C234 34,268 12,312 10" />
+                <circle class="nd" cx="196" cy="28" r="4" />
+                <circle class="nd" cx="312" cy="10" r="4" />
+              </svg>
+              <div class="row" style="margin-top:.55rem">
+                <span class="dotg"></span>TensorFlow pipeline active
+                <b>42 ms / batch</b>
+              </div>
+            </div>
+            <h3>Artificial Intelligence &amp; Machine Learning</h3>
+            <p>Models for document understanding, anomaly detection and demand forecasting, trained on business data and deployed inside everyday workflows.</p>
+            <div class="tags"><span>TensorFlow</span><span>Forecasting</span><span>Document AI</span></div>
+          </article>
+
+          <!-- t2: Cloud Computing & Infrastructure (Realistic Cluster Architecture Dashboard) -->
+          <article class="tile t2 rv" style="--d:.08s">
+            <div class="mock">
+              <div class="top"><i></i><i></i><i></i><span>cluster :: ap-south-1</span></div>
+              <div style="display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.65rem">
+                <span class="pill ok"><span class="dotg"></span>ap-south-1a</span>
+                <span class="pill ok"><span class="dotg"></span>ap-south-1b</span>
+                <span class="pill cy">Docker 6/6</span>
+              </div>
+              <div class="row">API replicas<span class="bar"><i style="--w:94%"></i></span><b>99.98%</b></div>
+              <div class="row">Workers<span class="bar"><i style="--w:78%"></i></span><b>18 ms</b></div>
+              <div class="row" style="margin-top:.6rem;padding-top:.45rem;border-top:1px solid rgba(0,212,255,.1)">
+                PostgreSQL backup<b style="color:var(--ok)">Encrypted &middot; 2m ago</b>
+              </div>
+            </div>
+            <h3>Cloud Computing &amp; Infrastructure</h3>
+            <p>Elastic, secure platforms with managed databases, encrypted backups and repeatable container releases.</p>
+            <div class="tags"><span>AWS</span><span>Docker</span></div>
+          </article>
+
+          <!-- t3: Intelligent Automation -->
+          <article class="tile t3 rv">
+            <div class="mock">
+              <div class="top"><i></i><i></i><i></i><span>workflow :: runner</span></div>
+              <div class="flow">
+                <span class="ok">Extract &#10003;</span>
+                <span class="ok">Validate &#10003;</span>
+                <span class="run">Approve &hellip;</span>
+                <span>Post</span>
+              </div>
+              <div class="row">Queue<span class="bar"><i style="--w:35%"></i></span><b>12 left</b></div>
+            </div>
+            <h3>Intelligent Automation</h3>
+            <p>Approval routing, reconciliation and data entry replaced by reliable, auditable workflows.</p>
+          </article>
+
+          <!-- t4: Data Science & Analytics -->
+          <article class="tile t4 rv" style="--d:.08s">
+            <div class="mock">
+              <div class="top"><i></i><i></i><i></i><span>bi :: revenue-stream</span></div>
+              <svg viewBox="0 0 220 96" aria-hidden="true">
+                <path d="M10 24H210M10 48H210M10 72H210" stroke="rgba(0,212,255,.12)"/>
+                <path d="M10 80L50 58L90 66L130 34L170 42L210 14V90H10Z" fill="rgba(0,212,255,.12)"/>
+                <path class="ln" d="M10 80L50 58L90 66L130 34L170 42L210 14"/>
+                <circle class="nd" cx="130" cy="34" r="4"/>
+                <rect x="104" y="6" width="52" height="16" rx="4" fill="#0B1930" stroke="rgba(0,212,255,.4)"/>
+                <text x="130" y="17.5" text-anchor="middle" font-size="9" fill="#BFD6F5">&#8377; 12.4 L</text>
               </svg>
             </div>
-            <span class="indNum">01</span>
-          </div>
-          <h3>Retail &amp; Distribution</h3>
-          <p>Unified billing counters, real-time inventory sync, and distributor portals across every branch and warehouse.</p>
-          <ul class="indList">
-            <li>POS &amp; GST-ready invoicing</li>
-            <li>Multi-branch stock &amp; reorder control</li>
-            <li>Supplier &amp; loyalty workflows</li>
-          </ul>
-          <div class="tagRow">
-            <span class="miniTag">POS</span>
-            <span class="miniTag">Inventory</span>
-            <span class="miniTag">Distribution</span>
-          </div>
-        </article>
+            <h3>Data Science &amp; Analytics</h3>
+            <p>Pipelines and dashboards that turn operational records into decisions leaders can trust.</p>
+          </article>
 
-        <article class="indCard innoReveal">
-          <div class="indTop">
-            <div class="indIcon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
-                <path d="M12 7v6" />
-                <path d="M9 10h6" />
+          <!-- t5: Internet of Things (IoT) -->
+          <article class="tile t5 rv" style="--d:.16s">
+            <div class="mock">
+              <div class="top"><i></i><i></i><i></i><span>iot :: telemetry</span></div>
+              <div class="row"><span class="dotg"></span>Sensor T-104<b>live</b></div>
+              <svg viewBox="0 0 120 64" aria-hidden="true" style="width:120px;margin-inline:auto">
+                <path d="M14 56A46 46 0 0 1 106 56" fill="none" stroke="rgba(0,212,255,.15)" stroke-width="7" stroke-linecap="round"/>
+                <path class="gauge" d="M14 56A46 46 0 0 1 106 56" fill="none" stroke="#00D4FF" stroke-width="7" stroke-linecap="round" pathLength="100" stroke-dasharray="100" style="--g:36"/>
+                <text x="60" y="52" text-anchor="middle" font-size="14" fill="#fff">36.4&deg;C</text>
               </svg>
+              <div class="row">Vibration<b>0.8 mm/s</b></div>
             </div>
-            <span class="indNum">02</span>
-          </div>
-          <h3>Healthcare</h3>
-          <p>Connected clinical systems linking reception, electronic medical records, diagnostics, pharmacy, and billing.</p>
-          <ul class="indList">
-            <li>Patient queues &amp; appointment EMR</li>
-            <li>Pharmacy batch &amp; lab integration</li>
-            <li>Insurance &amp; billing reconciliation</li>
-          </ul>
-          <div class="tagRow">
-            <span class="miniTag">EMR</span>
-            <span class="miniTag">Pharmacy</span>
-            <span class="miniTag">Diagnostics</span>
-          </div>
-        </article>
+            <h3>Internet of Things (IoT)</h3>
+            <p>Connected devices and sensors streaming live signals into monitoring and control systems.</p>
+          </article>
 
-        <article class="indCard innoReveal">
-          <div class="indTop">
-            <div class="indIcon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 22h18" />
-                <path d="M6 18v-7M10 18v-7M14 18v-7M18 18v-7" />
-                <path d="m12 2 9 5H3l9-5Z" />
+          <!-- t6: Advanced Software Engineering -->
+          <article class="tile big t6 rv">
+            <div class="mock code">
+              <div class="top"><i></i><i></i><i></i><span>billing/services.py</span></div>
+              <div><i style="width:34%;background:#438BFF"></i><i style="width:22%"></i></div>
+              <div class="ind1"><i style="width:28%;background:#00D4FF"></i><i style="width:40%"></i></div>
+              <div class="ind1"><i style="width:46%"></i><i class="caret"></i></div>
+              <div class="row"><b style="margin:0;color:var(--ok)">&#10003; 128 tests passed</b></div>
+            </div>
+            <div>
+              <h3>Advanced Software Engineering</h3>
+              <p style="margin-top:.6rem">Clean architectures, secure APIs and automated testing, so every system we ship stays maintainable as it grows.</p>
+              <div class="tags"><span>Python</span><span>Django</span><span>React</span><span>Kotlin</span><span>PostgreSQL</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS / APPROACH -->
+    <section id="approach" class="sec" aria-labelledby="aT">
+      <div class="w">
+        <div class="head rv">
+          <div>
+            <span class="eb">Innovation approach</span>
+            <h2 id="aT" class="h2">From Exploration to <span class="grad">Real-World Impact</span></h2>
+          </div>
+        </div>
+        <ol class="steps" id="steps" style="list-style:none;margin:0">
+          <span class="line" aria-hidden="true"></span>
+          <span class="fill" aria-hidden="true"></span>
+          <li class="step"><i class="dot" aria-hidden="true"></i><div class="num">01</div><h3>Discover</h3><p>Explore emerging technologies and identify opportunities.</p></li>
+          <li class="step"><i class="dot" aria-hidden="true"></i><div class="num">02</div><h3>Research</h3><p>Evaluate technical possibilities, architectures and potential applications.</p></li>
+          <li class="step"><i class="dot" aria-hidden="true"></i><div class="num">03</div><h3>Engineer</h3><p>Transform ideas into practical, reliable and scalable solutions.</p></li>
+          <li class="step"><i class="dot" aria-hidden="true"></i><div class="num">04</div><h3>Evolve</h3><p>Continuously improve systems through experimentation and technological advancement.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- INDUSTRIES -->
+    <section id="industries" class="sec alt" aria-labelledby="iT">
+      <div class="w">
+        <div class="head rv">
+          <div>
+            <span class="eb">Innovation across industries</span>
+            <h2 id="iT" class="h2">Technology <span class="grad">With Purpose</span></h2>
+          </div>
+          <p class="lead">Applying engineering capabilities and emerging technologies to address challenges across diverse industries.</p>
+        </div>
+
+        <!-- 1. Healthcare Technology -->
+        <div class="ind rv">
+          <div class="vis">
+            <div class="mock">
+              <div class="top"><i></i><i></i><i></i><span>ehr :: patient-flow monitor</span></div>
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.35rem;margin-bottom:.45rem">
+                <span class="pill ok"><span class="dotg"></span>EHR Record Synced</span>
+                <span style="color:var(--cy);font-weight:700">72 BPM &middot; SpO&#8322; 99%</span>
+              </div>
+              <svg viewBox="0 0 320 66" aria-hidden="true">
+                <path d="M0 36H320" stroke="rgba(0,212,255,.12)" />
+                <path class="ln ecg-anim" d="M0 36H48L62 12L78 58L94 26L108 36H168L182 10L198 58L214 26L228 36H320" style="stroke-width:2" />
               </svg>
+              <div class="journey">
+                <span class="act">Reception</span><b>&rarr;</b>
+                <span class="act">Consultation</span><b>&rarr;</b>
+                <span class="act">Lab</span><b>&rarr;</b>
+                <span>Pharmacy</span>
+              </div>
+              <div class="row">Single unified patient ID<b>#PT-80492</b></div>
             </div>
-            <span class="indNum">03</span>
           </div>
-          <h3>Banking &amp; Finance</h3>
-          <p>Auditable financial workflows engineered for loan origination, KYC checks, ledgers, and compliance reporting.</p>
-          <ul class="indList">
-            <li>Loan lifecycle &amp; collections tracking</li>
-            <li>KYC &amp; multi-tier approval routing</li>
-            <li>Granular access &amp; audit logs</li>
-          </ul>
-          <div class="tagRow">
-            <span class="miniTag">Ledgers</span>
-            <span class="miniTag">KYC</span>
-            <span class="miniTag">Compliance</span>
+          <div>
+            <h3>Healthcare Technology</h3>
+            <p>Connected clinical systems that carry a patient from reception to consultation, lab and pharmacy without re-entering a single record.</p>
+            <div class="tags"><span>Medical records</span><span>Pharmacy</span><span>Diagnostics</span></div>
           </div>
-        </article>
-
-        <article class="indCard innoReveal">
-          <div class="indTop">
-            <div class="indIcon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <rect width="16" height="16" x="4" y="4" rx="2" />
-                <rect width="6" height="6" x="9" y="9" rx="1" />
-                <path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2" />
-              </svg>
-            </div>
-            <span class="indNum">04</span>
-          </div>
-          <h3>Electronics &amp; Manufacturing</h3>
-          <p>Production floor visibility unifying bills of materials, batch inventory, quality gates, and serial warranty lookups.</p>
-          <ul class="indList">
-            <li>BOM &amp; assembly line scheduling</li>
-            <li>Raw component batch traceability</li>
-            <li>QC inspections &amp; warranty tracking</li>
-          </ul>
-          <div class="tagRow">
-            <span class="miniTag">BOM</span>
-            <span class="miniTag">Quality</span>
-            <span class="miniTag">Traceability</span>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- =======================================================================
-       02. PROJECTS WE DELIVER
-       ======================================================================= -->
-  <section id="projects" class="innoSection" aria-labelledby="projectsHeading">
-    <div class="innoWrap">
-      <div class="secHead innoReveal">
-        <div>
-          <span class="eyebrow">Selected Projects</span>
-          <h2 id="projectsHeading" class="secTitle">Solutions built <span>for live operations.</span></h2>
         </div>
-        <p class="secLead">Filter by domain to explore the enterprise platforms, automation pipelines, and mobile products delivered by our teams.</p>
-      </div>
 
-      <div class="filterBar" id="projFilters" role="tablist" aria-label="Filter projects by industry">
-        <button type="button" class="filterBtn is-active" data-filter="all" aria-pressed="true">All Projects</button>
-        <button type="button" class="filterBtn" data-filter="retail" aria-pressed="false">Retail</button>
-        <button type="button" class="filterBtn" data-filter="healthcare" aria-pressed="false">Healthcare</button>
-        <button type="button" class="filterBtn" data-filter="finance" aria-pressed="false">Finance</button>
-        <button type="button" class="filterBtn" data-filter="manufacturing" aria-pressed="false">Manufacturing</button>
-        <button type="button" class="filterBtn" data-filter="ai" aria-pressed="false">AI &amp; Cloud</button>
-      </div>
-
-      <div class="projGrid" id="projGrid">
-        <article class="projCard innoReveal" data-category="retail">
-          <div class="projVisual">
-            <img src="{% static 'images/company_delivery.jpg' %}" alt="Multi-branch retail billing and inventory platform" loading="lazy" />
-            <span class="projSector">Retail &amp; Distribution</span>
-          </div>
-          <div class="projBody">
-            <h3>Multi-Branch POS &amp; Inventory Suite</h3>
-            <p>Centralized billing counters, GST tax compliance, and real-time stock transfers connecting retail stores and warehouses.</p>
-            <div class="projOutcome">Unified billing + instant branch stock sync</div>
-            <div class="tagRow">
-              <span class="miniTag">Python</span>
-              <span class="miniTag">Django</span>
-              <span class="miniTag">PostgreSQL</span>
-              <span class="miniTag">React</span>
+        <!-- 2. Banking & Financial Services -->
+        <div class="ind rv">
+          <div class="vis">
+            <div class="mock">
+              <div class="top"><i></i><i></i><i></i><span>core :: ledger &amp; kyc</span></div>
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.35rem;margin-bottom:.55rem">
+                <span class="pill ok">&#10003; KYC Verified</span>
+                <span class="pill cy">RBAC Encrypted</span>
+              </div>
+              <div class="row"><span class="dotg"></span>Loan #LN-4410 &middot; Maker<b>Approved</b></div>
+              <div class="row"><span class="dotc"></span>Risk audit trail &middot; Checker<b>Signed</b></div>
+              <div class="row"><span class="dotg"></span>Ledger entry #99281<b>SHA-256</b></div>
+              <div class="row" style="margin-top:.55rem;padding-top:.45rem;border-top:1px solid rgba(0,212,255,.1)">
+                Compliance status<b style="color:var(--ok)">Audit-ready</b>
+              </div>
             </div>
           </div>
-        </article>
-
-        <article class="projCard innoReveal" data-category="healthcare">
-          <div class="projVisual">
-            <img src="{% static 'images/company_approach.jpg' %}" alt="Connected hospital and clinic clinical management system" loading="lazy" />
-            <span class="projSector">Healthcare</span>
+          <div>
+            <h3>Banking &amp; Financial Services</h3>
+            <p>Auditable loan, KYC and ledger workflows with role-based approvals and a complete trail behind every decision.</p>
+            <div class="tags"><span>Ledgers</span><span>KYC</span><span>Compliance</span></div>
           </div>
-          <div class="projBody">
-            <h3>Clinical Hospital &amp; Pharmacy Platform</h3>
-            <p>End-to-end patient registration, doctor consultation notes, lab report routing, and pharmacy expiry tracking in one portal.</p>
-            <div class="projOutcome">Streamlined OP flow from reception to pharmacy</div>
-            <div class="tagRow">
-              <span class="miniTag">Django</span>
-              <span class="miniTag">React</span>
-              <span class="miniTag">PostgreSQL</span>
-              <span class="miniTag">Docker</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="projCard innoReveal" data-category="finance">
-          <div class="projVisual">
-            <img src="{% static 'images/company_hero.jpg' %}" alt="Financial loan origination and compliance ledger portal" loading="lazy" />
-            <span class="projSector">Banking &amp; Finance</span>
-          </div>
-          <div class="projBody">
-            <h3>Loan Origination &amp; Audit Ledger Engine</h3>
-            <p>Structured digital KYC verification, multi-stage credit approvals, and immutable reconciliation trails for NBFC workflows.</p>
-            <div class="projOutcome">Full approval auditability &amp; role governance</div>
-            <div class="tagRow">
-              <span class="miniTag">Python</span>
-              <span class="miniTag">PostgreSQL</span>
-              <span class="miniTag">AWS</span>
-              <span class="miniTag">JavaScript</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="projCard innoReveal" data-category="manufacturing">
-          <div class="projVisual">
-            <img src="{% static 'images/company_engineering.jpg' %}" alt="Manufacturing production planning and QC portal" loading="lazy" />
-            <span class="projSector">Electronics &amp; Manufacturing</span>
-          </div>
-          <div class="projBody">
-            <h3>BOM Production &amp; Serial Traceability</h3>
-            <p>Component procurement tracking, shop-floor assembly checkpoints, QR serial assignment, and service warranty history.</p>
-            <div class="projOutcome">Unit-level serial tracking across assembly lines</div>
-            <div class="tagRow">
-              <span class="miniTag">Kotlin</span>
-              <span class="miniTag">Android</span>
-              <span class="miniTag">Django</span>
-              <span class="miniTag">Docker</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="projCard innoReveal" data-category="ai">
-          <div class="projVisual">
-            <img src="{% static 'images/culture_workspace.jpg' %}" alt="Automated document intelligence and forecasting pipeline" loading="lazy" />
-            <span class="projSector">AI &amp; Automation</span>
-          </div>
-          <div class="projBody">
-            <h3>Intelligent Document &amp; Forecasting Suite</h3>
-            <p>Automated invoice parsing, anomaly detection, and demand forecasting models connected directly into ERP tables.</p>
-            <div class="projOutcome">Automated extraction replacing manual entry</div>
-            <div class="tagRow">
-              <span class="miniTag">TensorFlow</span>
-              <span class="miniTag">Pandas</span>
-              <span class="miniTag">NumPy</span>
-              <span class="miniTag">Python</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="projCard innoReveal" data-category="ai">
-          <div class="projVisual">
-            <img src="{% static 'images/culture_team.jpg' %}" alt="Offline-ready field operations and leadership mobile app" loading="lazy" />
-            <span class="projSector">Cloud &amp; Mobile</span>
-          </div>
-          <div class="projBody">
-            <h3>Field Force Sync &amp; Executive Analytics</h3>
-            <p>Offline-resilient mobile order capture for distribution reps paired with live regional KPI dashboards hosted on AWS.</p>
-            <div class="projOutcome">Zero-loss offline capture with automatic cloud sync</div>
-            <div class="tagRow">
-              <span class="miniTag">Kotlin</span>
-              <span class="miniTag">Android</span>
-              <span class="miniTag">AWS</span>
-              <span class="miniTag">React</span>
-            </div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- =======================================================================
-       03. TOOLS & TECHNOLOGIES WE USE
-       ======================================================================= -->
-  <section id="tools" class="innoSection innoSection--deep" aria-labelledby="toolsHeading">
-    <div class="innoWrap">
-      <div class="secHead innoReveal">
-        <div>
-          <span class="eyebrow">Tools We Use</span>
-          <h2 id="toolsHeading" class="secTitle">Proven tools, <span>integrated cleanly.</span></h2>
         </div>
-        <p class="secLead">Every layer of our stack is selected for long-term maintainability, performance, and clean integration across web, mobile, cloud, and data workloads.</p>
-      </div>
 
-      <div class="filterBar" id="toolFilters" role="tablist" aria-label="Filter tools by stack category">
-        <button type="button" class="filterBtn is-active" data-tool-filter="all" aria-pressed="true">All Tools</button>
-        <button type="button" class="filterBtn" data-tool-filter="backend" aria-pressed="false">Backend &amp; Data</button>
-        <button type="button" class="filterBtn" data-tool-filter="frontend" aria-pressed="false">Web &amp; Mobile</button>
-        <button type="button" class="filterBtn" data-tool-filter="ai" aria-pressed="false">AI &amp; Analytics</button>
-        <button type="button" class="filterBtn" data-tool-filter="cloud" aria-pressed="false">Cloud &amp; DevOps</button>
-      </div>
-
-      <div class="toolsGrid" id="toolsGrid">
-        <article class="toolCard innoReveal" data-tool-cat="backend">
-          <div class="toolHead">
-            <span class="toolBadge">PY</span>
-            <span class="toolCat">Backend</span>
+        <!-- 3. Retail & Commerce -->
+        <div class="ind rv">
+          <div class="vis">
+            <div class="mock">
+              <div class="top"><i></i><i></i><i></i><span>pos :: multi-branch hub</span></div>
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.35rem;margin-bottom:.55rem">
+                <span class="pill ok"><span class="dotg"></span>4 Branches Synced</span>
+                <span class="pill cy">GST Invoice Ready</span>
+              </div>
+              <div class="row">Warehouse A &middot; Stock<span class="bar"><i style="--w:86%"></i></span><b>86%</b></div>
+              <div class="row">Warehouse B &middot; Stock<span class="bar"><i style="--w:64%"></i></span><b>64%</b></div>
+              <div class="row" style="margin-top:.55rem;padding-top:.45rem;border-top:1px solid rgba(0,212,255,.1)">
+                Counter #INV-20418<b style="color:var(--cy)">CGST + SGST</b>
+              </div>
+            </div>
           </div>
-          <h3>Python</h3>
-          <p>Core server logic, API integrations, financial calculations, and data automation scripts.</p>
-        </article>
-
-        <article class="toolCard innoReveal" data-tool-cat="backend">
-          <div class="toolHead">
-            <span class="toolBadge">DJ</span>
-            <span class="toolCat">Backend</span>
+          <div>
+            <h3>Retail &amp; Commerce</h3>
+            <p>One view of billing, stock and suppliers across every branch and warehouse, with GST-ready invoicing at the counter.</p>
+            <div class="tags"><span>POS</span><span>Inventory</span><span>Distribution</span></div>
           </div>
-          <h3>Django</h3>
-          <p>Enterprise web applications, REST backends, authentication, and admin operations portals.</p>
-        </article>
-
-        <article class="toolCard innoReveal" data-tool-cat="frontend">
-          <div class="toolHead">
-            <span class="toolBadge">RE</span>
-            <span class="toolCat">Frontend</span>
-          </div>
-          <h3>React</h3>
-          <p>Interactive dashboards, responsive SaaS workspaces, and real-time billing interfaces.</p>
-        </article>
-
-        <article class="toolCard innoReveal" data-tool-cat="frontend">
-          <div class="toolHead">
-            <span class="toolBadge">JS</span>
-            <span class="toolCat">Frontend</span>
-          </div>
-          <h3>JavaScript</h3>
-          <p>Lightweight browser controllers, interactive workflows, and responsive client state.</p>
-        </article>
-
-        <article class="toolCard innoReveal" data-tool-cat="backend">
-          <div class="toolHead">
-            <span class="toolBadge">PG</span>
-            <span class="toolCat">Database</span>
-          </div>
-          <h3>PostgreSQL</h3>
-          <p>ACID-compliant transactional storage for ledgers, inventory, medical records, and reporting.</p>
-        </article>
-
-        <article class="toolCard innoReveal" data-tool-cat="frontend">
-          <div class="toolHead">
-            <span class="toolBadge">KT</span>
-            <span class="toolCat">Mobile</span>
-          </div>
-          <h3>Kotlin &amp; Android</h3>
-          <p>Native Android field apps with hardware scanner, receipt print, and offline sync support.</p>
-        </article>
-
-        <article class="toolCard innoReveal" data-tool-cat="cloud">
-          <div class="toolHead">
-            <span class="toolBadge">AWS</span>
-            <span class="toolCat">Cloud</span>
-          </div>
-          <h3>AWS</h3>
-          <p>Scalable compute, managed relational databases, S3 storage, and encrypted backups.</p>
-        </article>
-
-        <article class="toolCard innoReveal" data-tool-cat="cloud">
-          <div class="toolHead">
-            <span class="toolBadge">DK</span>
-            <span class="toolCat">DevOps</span>
-          </div>
-          <h3>Docker</h3>
-          <p>Reproducible containers across local development, staging QA, and zero-downtime releases.</p>
-        </article>
-
-        <article class="toolCard innoReveal" data-tool-cat="ai">
-          <div class="toolHead">
-            <span class="toolBadge">TF</span>
-            <span class="toolCat">AI &amp; ML</span>
-          </div>
-          <h3>TensorFlow</h3>
-          <p>Applied vision, classification, and demand forecasting models deployed in business workflows.</p>
-        </article>
-
-        <article class="toolCard innoReveal" data-tool-cat="ai">
-          <div class="toolHead">
-            <span class="toolBadge">PD</span>
-            <span class="toolCat">Data</span>
-          </div>
-          <h3>Pandas</h3>
-          <p>ETL transformation pipelines, automated ledger reconciliation, and operational reporting.</p>
-        </article>
-
-        <article class="toolCard innoReveal" data-tool-cat="ai">
-          <div class="toolHead">
-            <span class="toolBadge">NP</span>
-            <span class="toolCat">Data</span>
-          </div>
-          <h3>NumPy</h3>
-          <p>Fast numerical scoring, stock projection math, and tabular analytics processing.</p>
-        </article>
-
-        <article class="toolCard innoReveal" data-tool-cat="cloud">
-          <div class="toolHead">
-            <span class="toolBadge">CI</span>
-            <span class="toolCat">Observability</span>
-          </div>
-          <h3>Automated Testing &amp; CI</h3>
-          <p>Automated migration checks, API validation suites, and structured production logging.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- =======================================================================
-       04. CTA BAND
-       ======================================================================= -->
-  <section class="ctaSection" aria-labelledby="innoCtaTitle">
-    <div class="innoWrap">
-      <div class="ctaBox innoReveal">
-        <div>
-          <h2 id="innoCtaTitle">Ready to build your next platform?</h2>
-          <p>Tell us about your industry requirements and goals, or explore opportunities to engineer these systems with our team.</p>
         </div>
-        <div class="ctaActions">
-          <a class="btnPrimary" href="{% url 'main_admin:connect' %}">Start a Conversation &rarr;</a>
-          <a class="btnGhost" href="{% url 'main_admin:work_with_us' %}">Work With Us</a>
+
+        <!-- 4. Electronics & Embedded Systems -->
+        <div class="ind rv">
+          <div class="vis">
+            <div class="mock">
+              <div class="top"><i></i><i></i><i></i><span>shopfloor :: bom-trace</span></div>
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.35rem;margin-bottom:.45rem">
+                <span class="pill cy">BATCH #B-26-409</span>
+                <span class="pill ok">Warranty Active</span>
+              </div>
+              <div class="row">Serial<b style="color:#fff">SN-8842-0019</b></div>
+              <div class="pins">
+                <div class="pin">IC-01<strong>PASS</strong></div>
+                <div class="pin">IC-02<strong>PASS</strong></div>
+                <div class="pin">PCB-V3<strong>PASS</strong></div>
+                <div class="pin warn">QA-04<strong>TEST</strong></div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h3>Electronics &amp; Embedded Systems</h3>
+            <p>Bills of materials, batch traceability and serial-level warranty history, with Android apps on the shop floor.</p>
+            <div class="tags"><span>BOM</span><span>Traceability</span><span>Quality</span></div>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
-</div>
+    </section>
+
+    <!-- FUTURE -->
+    <section class="sec fut" aria-labelledby="fT" style="border-bottom:0">
+      <svg class="rings" viewBox="0 0 600 600" aria-hidden="true">
+        <circle cx="300" cy="300" r="120"/>
+        <circle cx="300" cy="300" r="200"/>
+        <circle cx="300" cy="300" r="285"/>
+      </svg>
+      <div class="w">
+        <div class="in2 rv">
+          <span class="eb">The road ahead</span>
+          <h2 id="fT">Building What <span class="grad">Comes Next</span></h2>
+          <p class="lead">The future belongs to those who continuously explore, experiment and evolve. At Singularis, we believe innovation is an ongoing journey driven by curiosity, engineering and purposeful technology.</p>
+          <div class="acts" style="justify-content:center">
+            <a class="btn" href="{% url 'main_admin:connect' %}">Start a conversation</a>
+            <a class="btn2" href="{% url 'main_admin:work_with_us' %}">Work with us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
 {% endblock %}
 
 {% block extra_js %}
-<script>
-(function () {
-  'use strict';
+  <script>
+    (function () {
+      'use strict';
+      var root = document.getElementById('nv');
+      if (!root) return;
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      root.classList.add('js');
 
-  var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      /* Horizontal kinetic scroll-parallax statement band */
+      var kin = document.getElementById('kinetic');
+      if (kin && !reduce) {
+        var kinT = false;
+        var kinUpd = function () {
+          var r = kin.getBoundingClientRect(), vh = window.innerHeight;
+          if (r.bottom >= -120 && r.top <= vh + 120) {
+            var p = Math.max(-1, Math.min(1, (vh / 2 - (r.top + r.height / 2)) / (vh / 2 + r.height / 2)));
+            kin.style.setProperty('--kp', p.toFixed(3));
+          }
+          kinT = false;
+        };
+        var kinReq = function () { if (!kinT) { kinT = true; requestAnimationFrame(kinUpd); } };
+        window.addEventListener('scroll', kinReq, { passive: true });
+        window.addEventListener('resize', kinReq, { passive: true });
+        kinUpd();
+      }
 
-  /* 1. Scroll Reveal */
-  var reveals = Array.prototype.slice.call(document.querySelectorAll('.innoPage .innoReveal'));
-  if (!prefersReduced && 'IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          io.unobserve(entry.target);
+      /* Scroll reveal (makes Technologies, Approach, Industries & Future visible) */
+      var rv = [].slice.call(root.querySelectorAll('.rv'));
+      if ('IntersectionObserver' in window && !reduce) {
+        var io = new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            if (e.isIntersecting) {
+              e.target.classList.add('in');
+              io.unobserve(e.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        rv.forEach(function (el) { io.observe(el); });
+      } else {
+        rv.forEach(function (el) { el.classList.add('in'); });
+      }
+
+      /* Pause offscreen continuous animations to protect mobile scroll FPS */
+      if ('IntersectionObserver' in window && !reduce) {
+        var animTargets = root.querySelectorAll('.stage, .mq, .mock.scan, .ind .mock, .rings');
+        var animIo = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            entry.target.classList.toggle('is-offscreen', !entry.isIntersecting);
+          });
+        }, { rootMargin: '120px 0px' });
+        animTargets.forEach(function (el) { animIo.observe(el); });
+      }
+
+      /* Hero scroll parallax */
+      var hero = root.querySelector('.hero');
+      if (hero && !reduce) {
+        var hT = false;
+        var hUpd = function () {
+          var r = hero.getBoundingClientRect();
+          if (r.bottom >= 0) {
+            var p = Math.max(0, Math.min(1, -r.top / Math.max(r.height, 1)));
+            hero.style.setProperty('--hy', p.toFixed(3));
+          }
+          hT = false;
+        };
+        var hReq = function () { if (!hT) { hT = true; requestAnimationFrame(hUpd); } };
+        window.addEventListener('scroll', hReq, { passive: true });
+        window.addEventListener('resize', hReq, { passive: true });
+        hUpd();
+      }
+
+      /* Hero pointer parallax + tile spotlight (pointer devices only) */
+      if (fine && !reduce) {
+        var stage = document.getElementById('stage'), raf = 0;
+        if (hero && stage) {
+          hero.addEventListener('pointermove', function (e) {
+            if (raf) return;
+            raf = requestAnimationFrame(function () {
+              var r = hero.getBoundingClientRect();
+              stage.style.setProperty('--px', ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+              stage.style.setProperty('--py', ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+              raf = 0;
+            });
+          });
         }
-      });
-    }, { threshold: 0.12 });
-    reveals.forEach(function (el) { io.observe(el); });
-  } else {
-    reveals.forEach(function (el) { el.classList.add('is-visible'); });
-  }
-
-  /* 2. Reusable Grid Filter Helper */
-  function initFilter(barId, gridId, btnAttr, cardAttr) {
-    var bar = document.getElementById(barId);
-    var grid = document.getElementById(gridId);
-    if (!bar || !grid) return;
-    var buttons = Array.prototype.slice.call(bar.querySelectorAll('[' + btnAttr + ']'));
-    var cards = Array.prototype.slice.call(grid.querySelectorAll('[' + cardAttr + ']'));
-
-    buttons.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var filter = btn.getAttribute(btnAttr);
-        buttons.forEach(function (b) {
-          var active = b === btn;
-          b.classList.toggle('is-active', active);
-          b.setAttribute('aria-pressed', String(active));
+        root.querySelectorAll('.tile').forEach(function (t) {
+          var tRaf = 0, lastE = null;
+          t.addEventListener('pointermove', function (e) {
+            lastE = e;
+            if (tRaf) return;
+            tRaf = requestAnimationFrame(function () {
+              var r = t.getBoundingClientRect();
+              t.style.setProperty('--mx', (lastE.clientX - r.left) + 'px');
+              t.style.setProperty('--my', (lastE.clientY - r.top) + 'px');
+              tRaf = 0;
+            });
+          });
         });
-        cards.forEach(function (card) {
-          var match = filter === 'all' || card.getAttribute(cardAttr) === filter;
-          card.classList.toggle('is-hidden', !match);
-          if (match) card.classList.add('is-visible');
-        });
-      });
-    });
-  }
+      }
 
-  initFilter('projFilters', 'projGrid', 'data-filter', 'data-category');
-  initFilter('toolFilters', 'toolsGrid', 'data-tool-filter', 'data-tool-cat');
-})();
-</script>
+      /* Timeline progress */
+      var steps = document.getElementById('steps');
+      if (steps) {
+        var items = [].slice.call(steps.querySelectorAll('.step')), ticking = false;
+        var update = function () {
+          var r = steps.getBoundingClientRect(), vh = window.innerHeight;
+          var p = reduce ? 1 : Math.min(1, Math.max(0, (vh * 0.75 - r.top) / Math.max(r.height, vh * 0.4)));
+          steps.style.setProperty('--p', p.toFixed(3));
+          items.forEach(function (s, i) { s.classList.toggle('on', p >= i / items.length + 0.02); });
+          ticking = false;
+        };
+        var req = function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+        window.addEventListener('scroll', req, { passive: true });
+        window.addEventListener('resize', req, { passive: true });
+        update();
+      }
+    })();
+  </script>
 {% endblock %}

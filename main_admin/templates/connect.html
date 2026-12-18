@@ -6,6 +6,11 @@
 {% block og_title %}Contact &amp; Connect With Us | Singularis Software Technologies{% endblock %}
 {% block og_description %}Connect with Singularis Software Technologies to discuss custom web apps, mobile development, enterprise ERP/LMS systems, and AI engineering projects.{% endblock %}
 
+{% block extra_head %}
+  <link rel="dns-prefetch" href="https://images.unsplash.com" />
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+{% endblock %}
+
 {% block extra_css %}
   :root {
     --navy: #071635;
@@ -1048,7 +1053,7 @@
             <a class="x" style="--k:1" href="https://x.com/YOUR-HANDLE" target="_blank" rel="noopener" aria-label="X" title="X">
               <svg viewBox="0 0 24 24"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932zM17.61 20.644h2.039L6.486 3.24H4.298z" /></svg>
             </a>
-            <a class="ig" style="--k:2" href="https://www.instagram.com/YOUR-HANDLE" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
+            <a class="ig" style="--k:2" href="https://www.instagram.com/singularissoftwaretech?fqnt=MmIyeTR6cTdkY3Yx&amp;utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
               <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.5" /><circle cx="12" cy="12" r="3.6" /><circle cx="16.7" cy="7.3" r=".5" /></svg>
             </a>
             <a class="fb" style="--k:3" href="https://www.facebook.com/YOUR-PAGE" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook">
@@ -1065,7 +1070,7 @@
           <div class="office-photo">
             <img
               src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=85"
-              onerror="this.onerror=null;this.src='{% static 'images/culture_workspace.jpg' %}';"
+              onerror="this.onerror=null;this.src='{% static 'images/culture_workspace.webp' %}';"
               alt="Singularis Software Technologies workspace and engineering studio"
               loading="lazy"
             />
